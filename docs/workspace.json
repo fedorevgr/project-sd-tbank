@@ -1,0 +1,1700 @@
+{
+  "configuration" : { },
+  "description" : "Архитектура международной платформы доставки еды T-Delivery (C4 L0, L1, L2)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-22T09:21:54Z",
+  "model" : {
+    "people" : [ {
+      "description" : "25 млн зарег. · 8 млн · 1.5 -> 5 млн заказов/день · поиск до 10K RPS (x4, x100)",
+      "id" : "1",
+      "name" : "Клиент",
+      "properties" : {
+        "structurizr.dsl.identifier" : "customer"
+      },
+      "relationships" : [ {
+        "description" : "Ищет меню, оформляет и оплачивает заказы, отслеживает доставку",
+        "destinationId" : "9",
+        "id" : "41",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "destinationId" : "10",
+        "id" : "50",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "120,000+ точек в 55+ городах · ~50,000 стоп-листов/день",
+      "id" : "2",
+      "name" : "Ресторан-партнёр",
+      "properties" : {
+        "structurizr.dsl.identifier" : "restaurant"
+      },
+      "relationships" : [ {
+        "description" : "Подтверждает заказы, обновляет меню, стоп-лист и время готовки",
+        "destinationId" : "9",
+        "id" : "42",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "destinationId" : "11",
+        "id" : "51",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "80,000+ акт. · 50,000 пик · GPS 3..5с (~10..17K/с)",
+      "id" : "3",
+      "name" : "Курьер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "courier"
+      },
+      "relationships" : [ {
+        "description" : "Принимает заказы, шлёт GPS, подтверждает доставку",
+        "destinationId" : "9",
+        "id" : "43",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "destinationId" : "12",
+        "id" : "52",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "55+ городов, 5 стран",
+      "id" : "4",
+      "name" : "Операционная команда и поддержка",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ops"
+      },
+      "relationships" : [ {
+        "description" : "Контролирует метрики городов, разбирает диспуты",
+        "destinationId" : "9",
+        "id" : "44",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "destinationId" : "13",
+        "id" : "53",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "properties" : {
+      "structurizr.groupSeparator" : "/"
+    },
+    "softwareSystems" : [ {
+      "description" : "Visa/MC/МИР, СБП, Apple/Google Pay, M-Pesa, расчётные банки (5 валют)",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Платёжные провайдеры и банки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "extPayments"
+      },
+      "relationships" : [ {
+        "description" : "Подтверждения платежей и колбэки",
+        "destinationId" : "9",
+        "id" : "46",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Подтверждения и колбэки",
+        "destinationId" : "23",
+        "id" : "69",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Колбэки оплаты",
+        "destinationId" : "26",
+        "id" : "103",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "2GIS, Google Maps, OpenStreetMap",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Картографические и геосервисы",
+      "properties" : {
+        "structurizr.dsl.identifier" : "extMaps"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Провайдеры уведомлений",
+      "properties" : {
+        "structurizr.dsl.identifier" : "extComms"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Внешние OAuth IdP (Google, Apple ID и др.)",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "Провайдеры аутентификации",
+      "properties" : {
+        "structurizr.dsl.identifier" : "extOAuth"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Приложение клиента",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Customer App",
+        "properties" : {
+          "structurizr.dsl.identifier" : "customerApp"
+        },
+        "relationships" : [ {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "14",
+          "id" : "54",
+          "sourceId" : "10",
+          "tags" : "Relationship"
+        }, {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "15",
+          "id" : "73",
+          "sourceId" : "10",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,App",
+        "technology" : "iOS / Android"
+      }, {
+        "description" : "Приложение ресторана",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Restaurant App",
+        "properties" : {
+          "structurizr.dsl.identifier" : "restaurantApp"
+        },
+        "relationships" : [ {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "14",
+          "id" : "55",
+          "sourceId" : "11",
+          "tags" : "Relationship"
+        }, {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "15",
+          "id" : "74",
+          "sourceId" : "11",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,App",
+        "technology" : "Tablet / Web"
+      }, {
+        "description" : "Приложение курьера",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Courier App",
+        "properties" : {
+          "structurizr.dsl.identifier" : "courierApp"
+        },
+        "relationships" : [ {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "14",
+          "id" : "56",
+          "sourceId" : "12",
+          "tags" : "Relationship"
+        }, {
+          "description" : "HTTPS / WSS",
+          "destinationId" : "15",
+          "id" : "75",
+          "sourceId" : "12",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,App",
+        "technology" : "iOS / Android"
+      }, {
+        "description" : "Портал операций и поддержки",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Ops Portal",
+        "properties" : {
+          "structurizr.dsl.identifier" : "opsPortal"
+        },
+        "relationships" : [ {
+          "description" : "HTTPS",
+          "destinationId" : "14",
+          "id" : "57",
+          "sourceId" : "13",
+          "tags" : "Relationship"
+        }, {
+          "description" : "HTTPS",
+          "destinationId" : "15",
+          "id" : "76",
+          "sourceId" : "13",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,App",
+        "technology" : "Web"
+      }, {
+        "components" : [ {
+          "description" : "Load Balancer, Rate Limit, маршрутизация",
+          "documentation" : { },
+          "id" : "15",
+          "name" : "API Gateway (Edge)",
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiGateway"
+          },
+          "relationships" : [ {
+            "description" : "Проверка JWT",
+            "destinationId" : "16",
+            "id" : "77",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Каталог, меню, стоп-лист",
+            "destinationId" : "17",
+            "id" : "78",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Оформление, статусы, диспуты",
+            "destinationId" : "23",
+            "id" : "79",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Смена, GPS, доставка",
+            "destinationId" : "31",
+            "id" : "80",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Корзина",
+            "destinationId" : "36",
+            "id" : "81",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "JWT, OAuth, SMS OTP",
+          "documentation" : { },
+          "id" : "16",
+          "name" : "Auth Service",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authService"
+          },
+          "relationships" : [ {
+            "description" : "OAuth 2.0",
+            "destinationId" : "8",
+            "id" : "82",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          }, {
+            "description" : "SMS OTP",
+            "destinationId" : "7",
+            "id" : "83",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        } ],
+        "description" : "Load Balancer, Rate Limit, API Gateway, Auth (JWT / OTP / OAuth)",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "Точка входа и доступ",
+        "properties" : {
+          "structurizr.dsl.identifier" : "edgeGroup",
+          "ADR" : "ADR-0001"
+        },
+        "relationships" : [ {
+          "description" : "Каталог, меню, стоп-лист",
+          "destinationId" : "17",
+          "id" : "58",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Смена, GPS, доставка",
+          "destinationId" : "31",
+          "id" : "59",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Оформление, статусы, диспуты",
+          "destinationId" : "23",
+          "id" : "60",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Корзина",
+          "destinationId" : "36",
+          "id" : "61",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "SMS OTP",
+          "destinationId" : "7",
+          "id" : "71",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "OAuth 2.0",
+          "destinationId" : "8",
+          "id" : "72",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Каталог и меню",
+          "destinationId" : "18",
+          "id" : "84",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Меню, стоп-лист",
+          "destinationId" : "19",
+          "id" : "85",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Оформление и статусы",
+          "destinationId" : "24",
+          "id" : "94",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Дашборды и алерты",
+          "destinationId" : "30",
+          "id" : "95",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Смена, GPS, доставка",
+          "destinationId" : "32",
+          "id" : "110",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Корзина",
+          "destinationId" : "37",
+          "id" : "117",
+          "sourceId" : "14",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "components" : [ {
+          "description" : "Каталог, поиск, меню (read-heavy)",
+          "documentation" : { },
+          "id" : "18",
+          "name" : "ClientRestaurantService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "clientRestaurantSvc"
+          },
+          "relationships" : [ {
+            "description" : "Read (KV / Mongo / CDN)",
+            "destinationId" : "22",
+            "id" : "87",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Read StopList (KV)",
+            "destinationId" : "20",
+            "id" : "88",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Рестораны рядом",
+            "destinationId" : "31",
+            "id" : "89",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Акции",
+            "destinationId" : "36",
+            "id" : "90",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Меню, стоп-лист, заказы ресторана",
+          "documentation" : { },
+          "id" : "19",
+          "name" : "RestaurantService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "restaurantSvc"
+          },
+          "relationships" : [ {
+            "description" : "RW (PG, S3, StopList)",
+            "destinationId" : "20",
+            "id" : "91",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "PG · S3 · StopList (KV)",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "20",
+          "name" : "Restaurant DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "restaurantDb"
+          },
+          "relationships" : [ {
+            "description" : "Поток изменений PG",
+            "destinationId" : "21",
+            "id" : "92",
+            "sourceId" : "20",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL / S3 / KV"
+        }, {
+          "description" : "PG -> Mongo / KV",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "21",
+          "name" : "CDC",
+          "properties" : {
+            "structurizr.dsl.identifier" : "cdc"
+          },
+          "relationships" : [ {
+            "description" : "Батч-обновление Mongo и кэша",
+            "destinationId" : "22",
+            "id" : "93",
+            "sourceId" : "21",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component,Sync",
+          "technology" : "CDC"
+        }, {
+          "description" : "KV · MongoDB (шарды) · S3 Read / CDN",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "22",
+          "name" : "Catalog Read Store",
+          "properties" : {
+            "structurizr.dsl.identifier" : "catalogReadStore"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "KV / MongoDB / S3"
+        } ],
+        "description" : "Витрина, поиск, меню, стоп-лист, кластер БД каталога (CQRS + CDC)",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "Каталог и рестораны",
+        "properties" : {
+          "structurizr.dsl.identifier" : "catalogGroup",
+          "ADR" : "ADR-0001"
+        },
+        "relationships" : [ {
+          "description" : "Рестораны рядом",
+          "destinationId" : "31",
+          "id" : "62",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Акции",
+          "destinationId" : "36",
+          "id" : "63",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Рестораны рядом",
+          "destinationId" : "34",
+          "id" : "112",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Акции",
+          "destinationId" : "39",
+          "id" : "120",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "components" : [ {
+          "description" : "Checkout, жизненный цикл заказа",
+          "documentation" : { },
+          "id" : "24",
+          "name" : "OrderService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orderSvc"
+          },
+          "relationships" : [ {
+            "description" : "RW",
+            "destinationId" : "25",
+            "id" : "96",
+            "sourceId" : "24",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Корзина и промокод",
+            "destinationId" : "36",
+            "id" : "97",
+            "sourceId" : "24",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Проверка стоп-листа",
+            "destinationId" : "17",
+            "id" : "98",
+            "sourceId" : "24",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Оплата / холд",
+            "destinationId" : "26",
+            "id" : "99",
+            "sourceId" : "24",
+            "tags" : "Relationship"
+          }, {
+            "description" : "События заказа",
+            "destinationId" : "28",
+            "id" : "100",
+            "sourceId" : "24",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Хранение заказов",
+          "documentation" : { },
+          "id" : "25",
+          "name" : "Order DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orderDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL"
+        }, {
+          "description" : "Оплаты, возвраты, выплаты",
+          "documentation" : { },
+          "id" : "26",
+          "name" : "PaymentService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "paymentSvc"
+          },
+          "relationships" : [ {
+            "description" : "RW",
+            "destinationId" : "27",
+            "id" : "101",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Оплаты, возвраты, выплаты",
+            "destinationId" : "5",
+            "id" : "102",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Статус оплаты",
+            "destinationId" : "28",
+            "id" : "104",
+            "sourceId" : "26",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Хранение платежей и выплат",
+          "documentation" : { },
+          "id" : "27",
+          "name" : "Payment DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "paymentDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL"
+        }, {
+          "description" : "События заказов, доставки, уведомлений и метрик",
+          "documentation" : { },
+          "id" : "28",
+          "name" : "Kafka",
+          "properties" : {
+            "structurizr.dsl.identifier" : "kafka"
+          },
+          "relationships" : [ {
+            "description" : "Новые заказы",
+            "destinationId" : "17",
+            "id" : "105",
+            "sourceId" : "28",
+            "tags" : "Relationship,Async"
+          }, {
+            "description" : "Заказ на доставку",
+            "destinationId" : "31",
+            "id" : "106",
+            "sourceId" : "28",
+            "tags" : "Relationship,Async"
+          }, {
+            "description" : "События статусов",
+            "destinationId" : "29",
+            "id" : "107",
+            "sourceId" : "28",
+            "tags" : "Relationship,Async"
+          }, {
+            "description" : "Поток событий",
+            "destinationId" : "30",
+            "id" : "108",
+            "sourceId" : "28",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component,Queue",
+          "technology" : "Kafka"
+        }, {
+          "description" : "Push и SMS рассылка",
+          "documentation" : { },
+          "id" : "29",
+          "name" : "NotificationService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "notifSvc"
+          },
+          "relationships" : [ {
+            "description" : "Push и SMS",
+            "destinationId" : "7",
+            "id" : "109",
+            "sourceId" : "29",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Метрики, алерты, дашборды",
+          "documentation" : { },
+          "id" : "30",
+          "name" : "MetricsService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "metricsSvc"
+          },
+          "tags" : "Element,Component"
+        } ],
+        "description" : "Checkout, жизненный цикл заказа, оплаты, возвраты и выплаты",
+        "documentation" : { },
+        "id" : "23",
+        "name" : "Заказы и платежи",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ordersGroup",
+          "ADR" : "ADR-0001"
+        },
+        "relationships" : [ {
+          "description" : "Корзина и промокод",
+          "destinationId" : "36",
+          "id" : "64",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Стоп-лист и новые заказы",
+          "destinationId" : "17",
+          "id" : "65",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Заказ на доставку",
+          "destinationId" : "31",
+          "id" : "66",
+          "sourceId" : "23",
+          "tags" : "Relationship,Async"
+        }, {
+          "description" : "Оплаты, возвраты, выплаты",
+          "destinationId" : "5",
+          "id" : "68",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Push и SMS по статусам",
+          "destinationId" : "7",
+          "id" : "70",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Стоп-лист и новые заказы",
+          "destinationId" : "19",
+          "id" : "86",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Заказ на доставку",
+          "destinationId" : "32",
+          "id" : "111",
+          "sourceId" : "23",
+          "tags" : "Relationship,Async"
+        }, {
+          "description" : "Состав корзины",
+          "destinationId" : "37",
+          "id" : "118",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Проверка промокода",
+          "destinationId" : "39",
+          "id" : "119",
+          "sourceId" : "23",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "components" : [ {
+          "description" : "Matching, GPS 50K, трекинг",
+          "documentation" : { },
+          "id" : "32",
+          "name" : "DeliveryService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "deliverySvc"
+          },
+          "relationships" : [ {
+            "description" : "RW (GPS / статусы)",
+            "destinationId" : "33",
+            "id" : "113",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Маршрут и ETA",
+            "destinationId" : "34",
+            "id" : "114",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "PG · GPS (KV)",
+          "documentation" : { },
+          "id" : "33",
+          "name" : "Delivery DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "deliveryDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL / KV"
+        }, {
+          "description" : "Зоны доставки, геокодер, ETA",
+          "documentation" : { },
+          "id" : "34",
+          "name" : "GeoService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "geoSvc"
+          },
+          "relationships" : [ {
+            "description" : "RW",
+            "destinationId" : "35",
+            "id" : "115",
+            "sourceId" : "34",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Геокодер, карты, маршруты",
+            "destinationId" : "6",
+            "id" : "116",
+            "sourceId" : "34",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "PostGIS · KV",
+          "documentation" : { },
+          "id" : "35",
+          "name" : "Geo DB & Cache",
+          "properties" : {
+            "structurizr.dsl.identifier" : "geoDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostGIS / KV"
+        } ],
+        "description" : "Matching, GPS 50K, трекинг, зоны доставки, маршруты и ETA",
+        "documentation" : { },
+        "id" : "31",
+        "name" : "Доставка и гео",
+        "properties" : {
+          "structurizr.dsl.identifier" : "deliveryGroup",
+          "ADR" : "ADR-0001"
+        },
+        "relationships" : [ {
+          "description" : "Карты, геокодер, маршруты",
+          "destinationId" : "6",
+          "id" : "67",
+          "sourceId" : "31",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "components" : [ {
+          "description" : "Корзина пользователя",
+          "documentation" : { },
+          "id" : "37",
+          "name" : "BinService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "binSvc"
+          },
+          "relationships" : [ {
+            "description" : "RW",
+            "destinationId" : "38",
+            "id" : "121",
+            "sourceId" : "37",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Расчёт скидки",
+            "destinationId" : "39",
+            "id" : "122",
+            "sourceId" : "37",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Шардирование по user_id",
+          "documentation" : { },
+          "id" : "38",
+          "name" : "Bin DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "binDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL"
+        }, {
+          "description" : "Промокоды, акции",
+          "documentation" : { },
+          "id" : "39",
+          "name" : "PromoService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "promoSvc"
+          },
+          "relationships" : [ {
+            "description" : "Read",
+            "destinationId" : "40",
+            "id" : "123",
+            "sourceId" : "39",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "description" : "Промокоды и правила акций",
+          "documentation" : { },
+          "id" : "40",
+          "name" : "Promo DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "promoDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "PostgreSQL"
+        } ],
+        "description" : "Корзина пользователя, промокоды, акции и лояльность",
+        "documentation" : { },
+        "id" : "36",
+        "name" : "Корзина и промо",
+        "properties" : {
+          "structurizr.dsl.identifier" : "cartGroup",
+          "ADR" : "ADR-0001"
+        },
+        "tags" : "Element,Container"
+      } ],
+      "description" : "Международная платформа доставки еды (55+ городов, 5 стран). Команда разработки: 30 человек",
+      "documentation" : {
+        "decisions" : [ {
+          "content" : "\n# Первая архитектура T-Delivery\n\n## Драйверы решения\n\n- Производительность чтения: `< 300ms` на 10,000 RPS и устойчивость к флешмобам `x100`.\n- Актуальность данных: стоп-лист `< 30с`, цены и описания `< 5 мин`.\n- Изоляция чтения и записи: пики просмотров витрины не должны блокировать работу ресторанов и checkout.\n- Географическое масштабирование по 4 рынкам и запуск нового города за 1 неделю.\n- Ограничение команды (30 человек) и бюджета стартапа.\n\n## Рассмотренные варианты\n\n### 1.\n\n### 2.\n\n## Решение\n",
+          "date" : "2026-12-21T21:00:00Z",
+          "format" : "Markdown",
+          "id" : "1",
+          "status" : "pending",
+          "title" : "Первая архитектура T-Delivery"
+        } ]
+      },
+      "id" : "9",
+      "name" : "Платформа T-Delivery",
+      "properties" : {
+        "structurizr.dsl.identifier" : "tDelivery",
+        "ADR" : "ADR-0001"
+      },
+      "relationships" : [ {
+        "description" : "Проводит оплаты, возвраты, выплаты",
+        "destinationId" : "5",
+        "id" : "45",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Запрашивает карты, геокодирование, маршруты и дорожную обстановку",
+        "destinationId" : "6",
+        "id" : "47",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отправляет push-уведомления, SMS",
+        "destinationId" : "7",
+        "id" : "48",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Выполняет внешнюю OAuth-авторизацию пользователей",
+        "destinationId" : "8",
+        "id" : "49",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System",
+      "url" : "http://localhost:8080/workspace/1/decisions#1"
+    } ]
+  },
+  "name" : "T-Delivery",
+  "properties" : {
+    "structurizr.inspection.error" : "102",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "14",
+      "description" : "T-Delivery · C4 L2 · Точка входа и доступ",
+      "elements" : [ {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "36",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C4_L2_Edge",
+      "name" : "Component View: Платформа T-Delivery - Точка входа и доступ",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "73"
+      }, {
+        "id" : "74"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "77"
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      }, {
+        "id" : "82"
+      }, {
+        "id" : "83"
+      } ]
+    }, {
+      "containerId" : "17",
+      "description" : "T-Delivery · C4 L2 · Каталог и рестораны (CQRS + CDC)",
+      "elements" : [ {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "36",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C4_L2_Catalog",
+      "name" : "Component View: Платформа T-Delivery - Каталог и рестораны",
+      "order" : 4,
+      "relationships" : [ {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      }, {
+        "id" : "86"
+      }, {
+        "id" : "87"
+      }, {
+        "id" : "88"
+      }, {
+        "id" : "89"
+      }, {
+        "id" : "90"
+      }, {
+        "id" : "91"
+      }, {
+        "id" : "92"
+      }, {
+        "id" : "93"
+      } ]
+    }, {
+      "containerId" : "23",
+      "description" : "T-Delivery · C4 L2 · Заказы и платежи",
+      "elements" : [ {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "29",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "30",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "36",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C4_L2_Orders",
+      "name" : "Component View: Платформа T-Delivery - Заказы и платежи",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "100"
+      }, {
+        "id" : "101"
+      }, {
+        "id" : "102"
+      }, {
+        "id" : "103"
+      }, {
+        "id" : "104"
+      }, {
+        "id" : "105"
+      }, {
+        "id" : "106"
+      }, {
+        "id" : "107"
+      }, {
+        "id" : "108"
+      }, {
+        "id" : "109"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "95"
+      }, {
+        "id" : "96"
+      }, {
+        "id" : "97"
+      }, {
+        "id" : "98"
+      }, {
+        "id" : "99"
+      } ]
+    }, {
+      "containerId" : "31",
+      "description" : "T-Delivery · C4 L2 · Доставка и гео",
+      "elements" : [ {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "32",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "33",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "34",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "35",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C4_L2_Delivery",
+      "name" : "Component View: Платформа T-Delivery - Доставка и гео",
+      "order" : 6,
+      "relationships" : [ {
+        "id" : "110"
+      }, {
+        "id" : "111"
+      }, {
+        "id" : "112"
+      }, {
+        "id" : "113"
+      }, {
+        "id" : "114"
+      }, {
+        "id" : "115"
+      }, {
+        "id" : "116"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "65"
+      } ]
+    }, {
+      "containerId" : "36",
+      "description" : "T-Delivery · C4 L2 · Корзина и промо",
+      "elements" : [ {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "37",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "38",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "39",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "40",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "C4_L2_Cart",
+      "name" : "Component View: Платформа T-Delivery - Корзина и промо",
+      "order" : 7,
+      "relationships" : [ {
+        "id" : "117"
+      }, {
+        "id" : "118"
+      }, {
+        "id" : "119"
+      }, {
+        "id" : "120"
+      }, {
+        "id" : "121"
+      }, {
+        "id" : "122"
+      }, {
+        "id" : "123"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "65"
+      } ]
+    } ],
+    "configuration" : {
+      "lastSavedView" : "C4_L1",
+      "styles" : {
+        "elements" : [ {
+          "background" : "#1d5fa7",
+          "color" : "#ffffff",
+          "metadata" : false,
+          "stroke" : "#0b4884",
+          "tag" : "App"
+        }, {
+          "background" : "#eef5fc",
+          "color" : "#0f172a",
+          "metadata" : false,
+          "shape" : "Cylinder",
+          "stroke" : "#0b4884",
+          "tag" : "Database"
+        }, {
+          "background" : "#0b4884",
+          "color" : "#ffffff",
+          "metadata" : false,
+          "stroke" : "#083663",
+          "tag" : "Element"
+        }, {
+          "background" : "#f1f5f9",
+          "color" : "#0f172a",
+          "metadata" : false,
+          "stroke" : "#64748b",
+          "tag" : "External"
+        }, {
+          "background" : "#f8fafc",
+          "border" : "Dashed",
+          "color" : "#334155",
+          "stroke" : "#94a3b8",
+          "tag" : "Group"
+        }, {
+          "background" : "#f8fbff",
+          "color" : "#0b4884",
+          "metadata" : false,
+          "shape" : "Person",
+          "stroke" : "#0b4884",
+          "tag" : "Person"
+        }, {
+          "background" : "#eef5fc",
+          "color" : "#0f172a",
+          "metadata" : false,
+          "shape" : "Pipe",
+          "stroke" : "#0b4884",
+          "tag" : "Queue"
+        }, {
+          "background" : "#1d5fa7",
+          "color" : "#ffffff",
+          "metadata" : false,
+          "stroke" : "#0b4884",
+          "tag" : "Sync"
+        } ],
+        "relationships" : [ {
+          "dashed" : true,
+          "tag" : "Async"
+        }, {
+          "color" : "#334155",
+          "routing" : "Curved",
+          "tag" : "Relationship",
+          "thickness" : 2
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "description" : "T-Delivery · C4 L1 (Доменные группы)",
+      "dimensions" : {
+        "height" : 3018,
+        "width" : 5400
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 222,
+        "y" : 2114
+      }, {
+        "id" : "2",
+        "x" : 222,
+        "y" : 1664
+      }, {
+        "id" : "3",
+        "x" : 222,
+        "y" : 1183
+      }, {
+        "id" : "4",
+        "x" : 222,
+        "y" : 733
+      }, {
+        "id" : "5",
+        "x" : 3190,
+        "y" : 410
+      }, {
+        "id" : "6",
+        "x" : 3910,
+        "y" : 1360
+      }, {
+        "id" : "7",
+        "x" : 1960,
+        "y" : 415
+      }, {
+        "id" : "8",
+        "x" : 1460,
+        "y" : 395
+      }, {
+        "id" : "10",
+        "x" : 772,
+        "y" : 2164
+      }, {
+        "id" : "11",
+        "x" : 772,
+        "y" : 1714
+      }, {
+        "id" : "12",
+        "x" : 772,
+        "y" : 1233
+      }, {
+        "id" : "13",
+        "x" : 772,
+        "y" : 783
+      }, {
+        "id" : "14",
+        "x" : 1562,
+        "y" : 1408
+      }, {
+        "id" : "17",
+        "x" : 3110,
+        "y" : 1970
+      }, {
+        "id" : "23",
+        "x" : 2387,
+        "y" : 872
+      }, {
+        "id" : "31",
+        "x" : 3120,
+        "y" : 1360
+      }, {
+        "id" : "36",
+        "x" : 2320,
+        "y" : 2425
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "C4_L1",
+      "name" : "Container View: Платформа T-Delivery",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54",
+        "vertices" : [ {
+          "x" : 1527,
+          "y" : 1982
+        } ]
+      }, {
+        "id" : "55",
+        "vertices" : [ {
+          "x" : 1397,
+          "y" : 1762
+        } ]
+      }, {
+        "id" : "56",
+        "vertices" : [ {
+          "x" : 1387,
+          "y" : 1437
+        } ]
+      }, {
+        "id" : "57",
+        "vertices" : [ {
+          "x" : 1467,
+          "y" : 1187
+        } ]
+      }, {
+        "id" : "58",
+        "vertices" : [ {
+          "x" : 2425,
+          "y" : 1795
+        } ]
+      }, {
+        "id" : "59",
+        "vertices" : [ {
+          "x" : 2645,
+          "y" : 1510
+        } ]
+      }, {
+        "id" : "60",
+        "vertices" : [ {
+          "x" : 2132,
+          "y" : 1317
+        } ]
+      }, {
+        "id" : "61",
+        "vertices" : [ {
+          "x" : 2130,
+          "y" : 2040
+        } ]
+      }, {
+        "id" : "62",
+        "vertices" : [ {
+          "x" : 3365,
+          "y" : 1820
+        } ]
+      }, {
+        "id" : "63",
+        "vertices" : [ {
+          "x" : 2915,
+          "y" : 2350
+        } ]
+      }, {
+        "id" : "64",
+        "vertices" : [ {
+          "x" : 2545,
+          "y" : 1795
+        } ]
+      }, {
+        "id" : "65",
+        "vertices" : [ {
+          "x" : 2890,
+          "y" : 1605
+        } ]
+      }, {
+        "id" : "66",
+        "vertices" : [ {
+          "x" : 2965,
+          "y" : 1230
+        } ]
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68",
+        "vertices" : [ {
+          "x" : 3045,
+          "y" : 885
+        } ]
+      }, {
+        "id" : "69",
+        "vertices" : [ {
+          "x" : 2940,
+          "y" : 780
+        } ]
+      }, {
+        "id" : "70",
+        "vertices" : [ {
+          "x" : 2430,
+          "y" : 790
+        } ]
+      }, {
+        "id" : "71",
+        "vertices" : [ {
+          "x" : 1970,
+          "y" : 1045
+        } ]
+      }, {
+        "id" : "72",
+        "vertices" : [ {
+          "x" : 1745,
+          "y" : 1080
+        } ]
+      } ],
+      "softwareSystemId" : "9"
+    } ],
+    "systemContextViews" : [ {
+      "description" : "T-Delivery · C4 L0 (System Context)",
+      "dimensions" : {
+        "height" : 2150,
+        "width" : 2380
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 125,
+        "y" : -115
+      }, {
+        "id" : "2",
+        "x" : 130,
+        "y" : 460
+      }, {
+        "id" : "3",
+        "x" : 145,
+        "y" : 995
+      }, {
+        "id" : "4",
+        "x" : 190,
+        "y" : 1525
+      }, {
+        "id" : "5",
+        "x" : 1775,
+        "y" : -35
+      }, {
+        "id" : "6",
+        "x" : 1785,
+        "y" : 575
+      }, {
+        "id" : "7",
+        "x" : 1780,
+        "y" : 1180
+      }, {
+        "id" : "8",
+        "x" : 1770,
+        "y" : 1565
+      }, {
+        "id" : "9",
+        "x" : 975,
+        "y" : 655
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "C4_L0",
+      "name" : "System Context View: Платформа T-Delivery",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "41",
+        "vertices" : [ {
+          "x" : 769,
+          "y" : 342
+        } ]
+      }, {
+        "id" : "42",
+        "vertices" : [ {
+          "x" : 760,
+          "y" : 735
+        } ]
+      }, {
+        "id" : "43",
+        "vertices" : [ {
+          "x" : 780,
+          "y" : 1050
+        } ]
+      }, {
+        "id" : "44",
+        "vertices" : [ {
+          "x" : 825,
+          "y" : 1305
+        } ]
+      }, {
+        "id" : "45",
+        "vertices" : [ {
+          "x" : 1455,
+          "y" : 360
+        } ]
+      }, {
+        "id" : "46",
+        "vertices" : [ {
+          "x" : 1650,
+          "y" : 450
+        } ]
+      }, {
+        "id" : "47",
+        "vertices" : [ {
+          "x" : 1559,
+          "y" : 767
+        } ]
+      }, {
+        "id" : "48",
+        "vertices" : [ {
+          "x" : 1585,
+          "y" : 1115
+        } ]
+      }, {
+        "id" : "49",
+        "vertices" : [ {
+          "x" : 1520,
+          "y" : 1325
+        } ]
+      } ],
+      "softwareSystemId" : "9"
+    } ]
+  }
+}
