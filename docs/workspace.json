@@ -3,7 +3,9 @@
   "description" : "Архитектура международной платформы доставки еды T-Delivery (C4 L0, L1, L2)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-22T11:11:38Z",
+  "lastModifiedAgent" : "structurizr/diagrams/8d88f279-53c6-4593-ad90-5717512a45a8",
+  "lastModifiedDate" : "2026-12-23T19:26:09Z",
+  "lastModifiedUser" : "730546201",
   "model" : {
     "people" : [ {
       "description" : "25 млн зарег. · 8 млн · 1.5 -> 5 млн заказов/день · поиск до 10K RPS (x4, x100)",
@@ -15,12 +17,12 @@
       "relationships" : [ {
         "description" : "Ищет меню, оформляет и оплачивает заказы, отслеживает доставку",
         "destinationId" : "9",
-        "id" : "41",
+        "id" : "54",
         "sourceId" : "1",
         "tags" : "Relationship"
       }, {
         "destinationId" : "10",
-        "id" : "50",
+        "id" : "63",
         "sourceId" : "1",
         "tags" : "Relationship"
       } ],
@@ -35,12 +37,12 @@
       "relationships" : [ {
         "description" : "Подтверждает заказы, обновляет меню, стоп-лист и время готовки",
         "destinationId" : "9",
-        "id" : "42",
+        "id" : "55",
         "sourceId" : "2",
         "tags" : "Relationship"
       }, {
         "destinationId" : "11",
-        "id" : "51",
+        "id" : "64",
         "sourceId" : "2",
         "tags" : "Relationship"
       } ],
@@ -55,12 +57,12 @@
       "relationships" : [ {
         "description" : "Принимает заказы, шлёт GPS, подтверждает доставку",
         "destinationId" : "9",
-        "id" : "43",
+        "id" : "56",
         "sourceId" : "3",
         "tags" : "Relationship"
       }, {
         "destinationId" : "12",
-        "id" : "52",
+        "id" : "65",
         "sourceId" : "3",
         "tags" : "Relationship"
       } ],
@@ -75,12 +77,12 @@
       "relationships" : [ {
         "description" : "Контролирует метрики городов, разбирает диспуты",
         "destinationId" : "9",
-        "id" : "44",
+        "id" : "57",
         "sourceId" : "4",
         "tags" : "Relationship"
       }, {
         "destinationId" : "13",
-        "id" : "53",
+        "id" : "66",
         "sourceId" : "4",
         "tags" : "Relationship"
       } ],
@@ -100,19 +102,19 @@
       "relationships" : [ {
         "description" : "Подтверждения платежей и колбэки",
         "destinationId" : "9",
-        "id" : "46",
+        "id" : "59",
         "sourceId" : "5",
         "tags" : "Relationship"
       }, {
         "description" : "Подтверждения и колбэки",
-        "destinationId" : "23",
-        "id" : "69",
+        "destinationId" : "30",
+        "id" : "82",
         "sourceId" : "5",
         "tags" : "Relationship"
       }, {
-        "description" : "Колбэки оплаты",
-        "destinationId" : "26",
-        "id" : "103",
+        "description" : "Webhooks и колбэки оплаты",
+        "destinationId" : "35",
+        "id" : "131",
         "sourceId" : "5",
         "tags" : "Relationship"
       } ],
@@ -154,14 +156,14 @@
         },
         "relationships" : [ {
           "description" : "HTTPS / WSS",
-          "destinationId" : "14",
-          "id" : "54",
+          "destinationId" : "15",
+          "id" : "67",
           "sourceId" : "10",
           "tags" : "Relationship"
         }, {
           "description" : "HTTPS / WSS",
-          "destinationId" : "15",
-          "id" : "73",
+          "destinationId" : "16",
+          "id" : "86",
           "sourceId" : "10",
           "tags" : "Relationship"
         } ],
@@ -177,14 +179,14 @@
         },
         "relationships" : [ {
           "description" : "HTTPS / WSS",
-          "destinationId" : "14",
-          "id" : "55",
+          "destinationId" : "15",
+          "id" : "68",
           "sourceId" : "11",
           "tags" : "Relationship"
         }, {
           "description" : "HTTPS / WSS",
-          "destinationId" : "15",
-          "id" : "74",
+          "destinationId" : "16",
+          "id" : "87",
           "sourceId" : "11",
           "tags" : "Relationship"
         } ],
@@ -200,14 +202,14 @@
         },
         "relationships" : [ {
           "description" : "HTTPS / WSS",
-          "destinationId" : "14",
-          "id" : "56",
+          "destinationId" : "15",
+          "id" : "69",
           "sourceId" : "12",
           "tags" : "Relationship"
         }, {
           "description" : "HTTPS / WSS",
-          "destinationId" : "15",
-          "id" : "75",
+          "destinationId" : "16",
+          "id" : "88",
           "sourceId" : "12",
           "tags" : "Relationship"
         } ],
@@ -223,86 +225,156 @@
         },
         "relationships" : [ {
           "description" : "HTTPS",
-          "destinationId" : "14",
-          "id" : "57",
+          "destinationId" : "15",
+          "id" : "70",
           "sourceId" : "13",
           "tags" : "Relationship"
         }, {
           "description" : "HTTPS",
-          "destinationId" : "15",
-          "id" : "76",
+          "destinationId" : "16",
+          "id" : "89",
           "sourceId" : "13",
           "tags" : "Relationship"
         } ],
         "tags" : "Element,Container,App",
         "technology" : "Web"
       }, {
+        "description" : "Событийная шина заказов, платежей, доставки и уведомлений",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "Event Bus (Kafka)",
+        "properties" : {
+          "structurizr.dsl.identifier" : "eventBus"
+        },
+        "relationships" : [ {
+          "description" : "Новые заказы (Kafka)",
+          "destinationId" : "23",
+          "id" : "102",
+          "sourceId" : "14",
+          "tags" : "Relationship,Async"
+        }, {
+          "description" : "Статусы оплаты, готовки и доставки",
+          "destinationId" : "31",
+          "id" : "128",
+          "sourceId" : "14",
+          "tags" : "Relationship,Async"
+        }, {
+          "description" : "Доставленные и наличные заказы",
+          "destinationId" : "36",
+          "id" : "136",
+          "sourceId" : "14",
+          "tags" : "Relationship,Async"
+        }, {
+          "description" : "Заказ готов к подбору (JIT)",
+          "destinationId" : "42",
+          "id" : "140",
+          "sourceId" : "14",
+          "tags" : "Relationship,Async"
+        } ],
+        "tags" : "Element,Container,Queue",
+        "technology" : "Apache Kafka"
+      }, {
         "components" : [ {
-          "description" : "Load Balancer, Rate Limit, маршрутизация",
+          "description" : "Терминация TLS, защита от DDoS, rate limiting при флешмобах x100",
           "documentation" : { },
-          "id" : "15",
-          "name" : "API Gateway (Edge)",
+          "id" : "16",
+          "name" : "Load Balancer · WAF",
+          "properties" : {
+            "structurizr.dsl.identifier" : "loadBalancer"
+          },
+          "relationships" : [ {
+            "description" : "Очищенный трафик (rate limit)",
+            "destinationId" : "17",
+            "id" : "90",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NGINX / Cloud LB"
+        }, {
+          "description" : "Маршрутизация, таймауты, circuit breaker, проверка JWT",
+          "documentation" : { },
+          "id" : "17",
+          "name" : "API Gateway",
           "properties" : {
             "structurizr.dsl.identifier" : "apiGateway"
           },
           "relationships" : [ {
-            "description" : "Проверка JWT",
-            "destinationId" : "16",
-            "id" : "77",
-            "sourceId" : "15",
+            "description" : "Проверка JWT / вход",
+            "destinationId" : "18",
+            "id" : "91",
+            "sourceId" : "17",
             "tags" : "Relationship"
           }, {
             "description" : "Каталог, меню, стоп-лист",
-            "destinationId" : "17",
-            "id" : "78",
-            "sourceId" : "15",
+            "destinationId" : "20",
+            "id" : "95",
+            "sourceId" : "17",
             "tags" : "Relationship"
           }, {
             "description" : "Оформление, статусы, диспуты",
-            "destinationId" : "23",
-            "id" : "79",
-            "sourceId" : "15",
+            "destinationId" : "30",
+            "id" : "96",
+            "sourceId" : "17",
             "tags" : "Relationship"
           }, {
-            "description" : "Смена, GPS, доставка",
-            "destinationId" : "31",
-            "id" : "80",
-            "sourceId" : "15",
+            "description" : "Смена, GPS, трекинг",
+            "destinationId" : "39",
+            "id" : "97",
+            "sourceId" : "17",
             "tags" : "Relationship"
           }, {
-            "description" : "Корзина",
-            "destinationId" : "36",
-            "id" : "81",
-            "sourceId" : "15",
+            "description" : "Корзина и промо",
+            "destinationId" : "48",
+            "id" : "98",
+            "sourceId" : "17",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Envoy / Kong"
         }, {
-          "description" : "JWT, OAuth, SMS OTP",
+          "description" : "Выпуск JWT, вход через OAuth 2.0 и SMS OTP",
           "documentation" : { },
-          "id" : "16",
+          "id" : "18",
           "name" : "Auth Service",
           "properties" : {
             "structurizr.dsl.identifier" : "authService"
           },
           "relationships" : [ {
+            "description" : "RW (сессии, OTP)",
+            "destinationId" : "19",
+            "id" : "92",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
             "description" : "OAuth 2.0",
             "destinationId" : "8",
-            "id" : "82",
-            "sourceId" : "16",
+            "id" : "93",
+            "sourceId" : "18",
             "tags" : "Relationship"
           }, {
             "description" : "SMS OTP",
             "destinationId" : "7",
-            "id" : "83",
-            "sourceId" : "16",
+            "id" : "94",
+            "sourceId" : "18",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
+        }, {
+          "description" : "Сессии, refresh-токены и TTL-коды SMS OTP",
+          "documentation" : { },
+          "id" : "19",
+          "name" : "Auth Cache",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authCache"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "Redis"
         } ],
         "description" : "Load Balancer, Rate Limit, API Gateway, Auth (JWT / OTP / OAuth)",
         "documentation" : { },
-        "id" : "14",
+        "id" : "15",
         "name" : "Точка входа и доступ",
         "properties" : {
           "structurizr.dsl.identifier" : "edgeGroup",
@@ -310,180 +382,286 @@
         },
         "relationships" : [ {
           "description" : "Каталог, меню, стоп-лист",
-          "destinationId" : "17",
-          "id" : "58",
-          "sourceId" : "14",
+          "destinationId" : "20",
+          "id" : "71",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
           "description" : "Смена, GPS, доставка",
-          "destinationId" : "31",
-          "id" : "59",
-          "sourceId" : "14",
+          "destinationId" : "39",
+          "id" : "72",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
           "description" : "Оформление, статусы, диспуты",
-          "destinationId" : "23",
-          "id" : "60",
-          "sourceId" : "14",
+          "destinationId" : "30",
+          "id" : "73",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
           "description" : "Корзина",
-          "destinationId" : "36",
-          "id" : "61",
-          "sourceId" : "14",
+          "destinationId" : "48",
+          "id" : "74",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
           "description" : "SMS OTP",
           "destinationId" : "7",
-          "id" : "71",
-          "sourceId" : "14",
+          "id" : "84",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
           "description" : "OAuth 2.0",
           "destinationId" : "8",
-          "id" : "72",
-          "sourceId" : "14",
-          "tags" : "Relationship"
-        }, {
-          "description" : "Каталог и меню",
-          "destinationId" : "18",
-          "id" : "84",
-          "sourceId" : "14",
-          "tags" : "Relationship"
-        }, {
-          "description" : "Меню, стоп-лист",
-          "destinationId" : "19",
           "id" : "85",
-          "sourceId" : "14",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
-          "description" : "Оформление и статусы",
-          "destinationId" : "24",
-          "id" : "94",
-          "sourceId" : "14",
+          "description" : "Каталог, поиск, меню (10K RPS)",
+          "destinationId" : "21",
+          "id" : "99",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
-          "description" : "Дашборды и алерты",
-          "destinationId" : "30",
-          "id" : "95",
-          "sourceId" : "14",
+          "description" : "Меню, цены, стоп-лист, заказы",
+          "destinationId" : "23",
+          "id" : "100",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
-          "description" : "Смена, GPS, доставка",
+          "description" : "Оформление, отмена, статусы, диспуты",
+          "destinationId" : "31",
+          "id" : "119",
+          "sourceId" : "15",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Расчёт стоимости доставки и surge",
           "destinationId" : "32",
-          "id" : "110",
-          "sourceId" : "14",
+          "id" : "120",
+          "sourceId" : "15",
           "tags" : "Relationship"
         }, {
-          "description" : "Корзина",
-          "destinationId" : "37",
-          "id" : "117",
-          "sourceId" : "14",
+          "description" : "Поток GPS (50K курьеров) и live-трекинг",
+          "destinationId" : "40",
+          "id" : "137",
+          "sourceId" : "15",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Смены, принятие и статусы доставки",
+          "destinationId" : "43",
+          "id" : "138",
+          "sourceId" : "15",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Добавление и удаление блюд",
+          "destinationId" : "49",
+          "id" : "153",
+          "sourceId" : "15",
           "tags" : "Relationship"
         } ],
         "tags" : "Element,Container"
       }, {
         "components" : [ {
-          "description" : "Каталог, поиск, меню (read-heavy)",
+          "description" : "Read-heavy витрина каталога и меню (< 300ms, 10K RPS, флешмоб x100)",
           "documentation" : { },
-          "id" : "18",
+          "id" : "21",
           "name" : "ClientRestaurantService",
           "properties" : {
             "structurizr.dsl.identifier" : "clientRestaurantSvc"
           },
           "relationships" : [ {
-            "description" : "Read (KV / Mongo / CDN)",
+            "description" : "Read кэш выдачи / популярное",
+            "destinationId" : "28",
+            "id" : "103",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Read карточки и меню (MongoDB)",
+            "destinationId" : "29",
+            "id" : "104",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Read стоп-лист (< 30с)",
+            "destinationId" : "25",
+            "id" : "105",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          }, {
+            "description" : "URL медиа (CDN)",
+            "destinationId" : "26",
+            "id" : "106",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Персональные рекомендации (fallback на кэш)",
             "destinationId" : "22",
-            "id" : "87",
-            "sourceId" : "18",
+            "id" : "107",
+            "sourceId" : "21",
             "tags" : "Relationship"
           }, {
-            "description" : "Read StopList (KV)",
-            "destinationId" : "20",
-            "id" : "88",
-            "sourceId" : "18",
+            "description" : "Рестораны в зоне доставки",
+            "destinationId" : "39",
+            "id" : "108",
+            "sourceId" : "21",
             "tags" : "Relationship"
           }, {
-            "description" : "Рестораны рядом",
-            "destinationId" : "31",
-            "id" : "89",
-            "sourceId" : "18",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Акции",
-            "destinationId" : "36",
-            "id" : "90",
-            "sourceId" : "18",
+            "description" : "Акции и скидки",
+            "destinationId" : "48",
+            "id" : "109",
+            "sourceId" : "21",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Go"
         }, {
-          "description" : "Меню, стоп-лист, заказы ресторана",
+          "description" : "Персональные ML-рекомендации; при сбое fallback на кэш популярного (NFR3)",
           "documentation" : { },
-          "id" : "19",
+          "id" : "22",
+          "name" : "RecommendationService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "recommendationSvc"
+          },
+          "relationships" : [ {
+            "description" : "Read / fallback популярное",
+            "destinationId" : "28",
+            "id" : "110",
+            "sourceId" : "22",
+            "tags" : "Relationship"
+          }, {
+            "description" : "События просмотров и заказов",
+            "destinationId" : "14",
+            "id" : "111",
+            "sourceId" : "22",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
+        }, {
+          "description" : "Управление меню, ценами, стоп-листом (< 30с) и подтверждение заказов",
+          "documentation" : { },
+          "id" : "23",
           "name" : "RestaurantService",
           "properties" : {
             "structurizr.dsl.identifier" : "restaurantSvc"
           },
           "relationships" : [ {
-            "description" : "RW (PG, S3, StopList)",
-            "destinationId" : "20",
-            "id" : "91",
-            "sourceId" : "19",
+            "description" : "RW (PG источник правды)",
+            "destinationId" : "24",
+            "id" : "112",
+            "sourceId" : "23",
             "tags" : "Relationship"
+          }, {
+            "description" : "Write стоп-лист (< 30с)",
+            "destinationId" : "25",
+            "id" : "113",
+            "sourceId" : "23",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Upload фото в S3",
+            "destinationId" : "26",
+            "id" : "114",
+            "sourceId" : "23",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Подтверждение и время готовки",
+            "destinationId" : "14",
+            "id" : "115",
+            "sourceId" : "23",
+            "tags" : "Relationship,Async"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / Django"
         }, {
-          "description" : "PG · S3 · StopList (KV)",
+          "description" : "Источник правды по ресторанам, меню и ценам (только запись и write-домен)",
           "documentation" : { },
           "group" : "Кластер БД каталога и CQRS-репликация",
-          "id" : "20",
+          "id" : "24",
           "name" : "Restaurant DB",
           "properties" : {
             "structurizr.dsl.identifier" : "restaurantDb"
           },
           "relationships" : [ {
-            "description" : "Поток изменений PG",
-            "destinationId" : "21",
-            "id" : "92",
-            "sourceId" : "20",
+            "description" : "WAL / поток изменений PG",
+            "destinationId" : "27",
+            "id" : "116",
+            "sourceId" : "24",
             "tags" : "Relationship,Async"
           } ],
           "tags" : "Element,Component,Database",
-          "technology" : "PostgreSQL / S3 / KV"
+          "technology" : "PostgreSQL"
         }, {
-          "description" : "PG -> Mongo / KV",
+          "description" : "Оперативное наличие блюд (обновление < 30с, ~50K/день)",
           "documentation" : { },
           "group" : "Кластер БД каталога и CQRS-репликация",
-          "id" : "21",
+          "id" : "25",
+          "name" : "StopList Cache",
+          "properties" : {
+            "structurizr.dsl.identifier" : "stopListCache"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "Redis"
+        }, {
+          "description" : "Фото блюд и ресторанов с кэшированием на edge",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "26",
+          "name" : "Media Storage",
+          "properties" : {
+            "structurizr.dsl.identifier" : "mediaStorage"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "S3 / CDN"
+        }, {
+          "description" : "Поток изменений PG -> батчевое обновление MongoDB и инвалидация кэша",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "27",
           "name" : "CDC",
           "properties" : {
             "structurizr.dsl.identifier" : "cdc"
           },
           "relationships" : [ {
-            "description" : "Батч-обновление Mongo и кэша",
-            "destinationId" : "22",
-            "id" : "93",
-            "sourceId" : "21",
+            "description" : "Батч-обновление шардов MongoDB",
+            "destinationId" : "29",
+            "id" : "117",
+            "sourceId" : "27",
+            "tags" : "Relationship,Async"
+          }, {
+            "description" : "Инвалидация кэша",
+            "destinationId" : "28",
+            "id" : "118",
+            "sourceId" : "27",
             "tags" : "Relationship,Async"
           } ],
           "tags" : "Element,Component,Sync",
-          "technology" : "CDC"
+          "technology" : "Debezium"
         }, {
-          "description" : "KV · MongoDB (шарды) · S3 Read / CDN",
+          "description" : "Многоступенчатый кэш витрины и кэш популярного (fallback)",
           "documentation" : { },
           "group" : "Кластер БД каталога и CQRS-репликация",
-          "id" : "22",
-          "name" : "Catalog Read Store",
+          "id" : "28",
+          "name" : "Catalog Cache",
           "properties" : {
-            "structurizr.dsl.identifier" : "catalogReadStore"
+            "structurizr.dsl.identifier" : "catalogCache"
           },
           "tags" : "Element,Component,Database",
-          "technology" : "KV / MongoDB / S3"
+          "technology" : "Redis"
+        }, {
+          "description" : "Шарды по 4 регионам и подрегионам + read-реплики, теги и поиск",
+          "documentation" : { },
+          "group" : "Кластер БД каталога и CQRS-репликация",
+          "id" : "29",
+          "name" : "Catalog Read DB",
+          "properties" : {
+            "structurizr.dsl.identifier" : "catalogReadDb"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "MongoDB"
         } ],
         "description" : "Витрина, поиск, меню, стоп-лист, кластер БД каталога (CQRS + CDC)",
         "documentation" : { },
-        "id" : "17",
+        "id" : "20",
         "name" : "Каталог и рестораны",
         "properties" : {
           "structurizr.dsl.identifier" : "catalogGroup",
@@ -491,183 +669,200 @@
         },
         "relationships" : [ {
           "description" : "Рестораны рядом",
-          "destinationId" : "31",
-          "id" : "62",
-          "sourceId" : "17",
-          "tags" : "Relationship"
-        }, {
-          "description" : "Акции",
-          "destinationId" : "36",
-          "id" : "63",
-          "sourceId" : "17",
-          "tags" : "Relationship"
-        }, {
-          "description" : "Рестораны рядом",
-          "destinationId" : "34",
-          "id" : "112",
-          "sourceId" : "17",
-          "tags" : "Relationship"
-        }, {
-          "description" : "Акции",
           "destinationId" : "39",
-          "id" : "120",
-          "sourceId" : "17",
+          "id" : "75",
+          "sourceId" : "20",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Акции",
+          "destinationId" : "48",
+          "id" : "76",
+          "sourceId" : "20",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Рестораны поблизости (полигоны)",
+          "destinationId" : "45",
+          "id" : "139",
+          "sourceId" : "20",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Список акций для витрины",
+          "destinationId" : "51",
+          "id" : "156",
+          "sourceId" : "20",
           "tags" : "Relationship"
         } ],
         "tags" : "Element,Container"
       }, {
         "components" : [ {
-          "description" : "Checkout, жизненный цикл заказа",
+          "description" : "Checkout (< 2с), машина состояний, отмены и частичное выполнение (FR2)",
           "documentation" : { },
-          "id" : "24",
+          "id" : "31",
           "name" : "OrderService",
           "properties" : {
             "structurizr.dsl.identifier" : "orderSvc"
           },
           "relationships" : [ {
-            "description" : "RW",
-            "destinationId" : "25",
-            "id" : "96",
-            "sourceId" : "24",
+            "description" : "Фиксация цены и surge при checkout",
+            "destinationId" : "32",
+            "id" : "121",
+            "sourceId" : "31",
             "tags" : "Relationship"
           }, {
-            "description" : "Корзина и промокод",
-            "destinationId" : "36",
-            "id" : "97",
-            "sourceId" : "24",
+            "description" : "Состав корзины и промокод",
+            "destinationId" : "48",
+            "id" : "122",
+            "sourceId" : "31",
             "tags" : "Relationship"
           }, {
             "description" : "Проверка стоп-листа",
-            "destinationId" : "17",
-            "id" : "98",
-            "sourceId" : "24",
+            "destinationId" : "20",
+            "id" : "123",
+            "sourceId" : "31",
             "tags" : "Relationship"
           }, {
-            "description" : "Оплата / холд",
-            "destinationId" : "26",
-            "id" : "99",
-            "sourceId" : "24",
+            "description" : "Hold / оплата / возврат",
+            "destinationId" : "35",
+            "id" : "124",
+            "sourceId" : "31",
             "tags" : "Relationship"
           }, {
-            "description" : "События заказа",
-            "destinationId" : "28",
-            "id" : "100",
-            "sourceId" : "24",
-            "tags" : "Relationship,Async"
+            "description" : "RW (заказы + Outbox)",
+            "destinationId" : "33",
+            "id" : "125",
+            "sourceId" : "31",
+            "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / Django"
         }, {
-          "description" : "Хранение заказов",
+          "description" : "Динамическая наценка (surge) в пик x4 по спросу, загрузке и погоде",
           "documentation" : { },
-          "id" : "25",
+          "id" : "32",
+          "name" : "PricingService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "pricingSvc"
+          },
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
+        }, {
+          "description" : "Заказы, позиции, статусы и таблица Transactional Outbox",
+          "documentation" : { },
+          "id" : "33",
           "name" : "Order DB",
           "properties" : {
             "structurizr.dsl.identifier" : "orderDb"
           },
+          "relationships" : [ {
+            "description" : "Чтение Outbox",
+            "destinationId" : "34",
+            "id" : "126",
+            "sourceId" : "33",
+            "tags" : "Relationship,Async"
+          } ],
           "tags" : "Element,Component,Database",
           "technology" : "PostgreSQL"
         }, {
-          "description" : "Оплаты, возвраты, выплаты",
+          "description" : "Гарантированная публикация событий заказов в Kafka (at-least-once)",
           "documentation" : { },
-          "id" : "26",
+          "id" : "34",
+          "name" : "Order Outbox Relay",
+          "properties" : {
+            "structurizr.dsl.identifier" : "orderOutboxRelay"
+          },
+          "relationships" : [ {
+            "description" : "События заказа (OrderCreated, Cancelled)",
+            "destinationId" : "14",
+            "id" : "127",
+            "sourceId" : "34",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component,Sync",
+          "technology" : "Debezium / Go"
+        }, {
+          "description" : "Идемпотентные оплаты, hold/capture, мульти-эквайринг failover (99.99%), async M-Pesa + сверка колбэков",
+          "documentation" : { },
+          "id" : "35",
           "name" : "PaymentService",
           "properties" : {
             "structurizr.dsl.identifier" : "paymentSvc"
           },
           "relationships" : [ {
-            "description" : "RW",
-            "destinationId" : "27",
-            "id" : "101",
-            "sourceId" : "26",
+            "description" : "RW (транзакции + Outbox)",
+            "destinationId" : "37",
+            "id" : "129",
+            "sourceId" : "35",
             "tags" : "Relationship"
           }, {
-            "description" : "Оплаты, возвраты, выплаты",
+            "description" : "Hold, capture, refund, M-Pesa STK Push",
             "destinationId" : "5",
-            "id" : "102",
-            "sourceId" : "26",
+            "id" : "130",
+            "sourceId" : "35",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
+        }, {
+          "description" : "Пакетные выплаты 120K+ ресторанам и 80K+ курьерам, контроль лимита наличных",
+          "documentation" : { },
+          "id" : "36",
+          "name" : "Payout & Cash Worker",
+          "properties" : {
+            "structurizr.dsl.identifier" : "payoutCashWorker"
+          },
+          "relationships" : [ {
+            "description" : "Реестры выплат и наличный баланс",
+            "destinationId" : "37",
+            "id" : "134",
+            "sourceId" : "36",
             "tags" : "Relationship"
           }, {
-            "description" : "Статус оплаты",
-            "destinationId" : "28",
-            "id" : "104",
-            "sourceId" : "26",
+            "description" : "Пакетные выплаты (batch API)",
+            "destinationId" : "5",
+            "id" : "135",
+            "sourceId" : "36",
             "tags" : "Relationship,Async"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component,Sync",
+          "technology" : "Python"
         }, {
-          "description" : "Хранение платежей и выплат",
+          "description" : "Транзакции, токен-ссылки (без PAN/PCI DSS), реестры выплат и Outbox",
           "documentation" : { },
-          "id" : "27",
+          "id" : "37",
           "name" : "Payment DB",
           "properties" : {
             "structurizr.dsl.identifier" : "paymentDb"
           },
+          "relationships" : [ {
+            "description" : "Чтение Outbox",
+            "destinationId" : "38",
+            "id" : "132",
+            "sourceId" : "37",
+            "tags" : "Relationship,Async"
+          } ],
           "tags" : "Element,Component,Database",
           "technology" : "PostgreSQL"
         }, {
-          "description" : "События заказов, доставки, уведомлений и метрик",
+          "description" : "Гарантированная публикация статусов оплаты и возвратов в Kafka",
           "documentation" : { },
-          "id" : "28",
-          "name" : "Kafka",
+          "id" : "38",
+          "name" : "Payment Outbox Relay",
           "properties" : {
-            "structurizr.dsl.identifier" : "kafka"
+            "structurizr.dsl.identifier" : "paymentOutboxRelay"
           },
           "relationships" : [ {
-            "description" : "Новые заказы",
-            "destinationId" : "17",
-            "id" : "105",
-            "sourceId" : "28",
-            "tags" : "Relationship,Async"
-          }, {
-            "description" : "Заказ на доставку",
-            "destinationId" : "31",
-            "id" : "106",
-            "sourceId" : "28",
-            "tags" : "Relationship,Async"
-          }, {
-            "description" : "События статусов",
-            "destinationId" : "29",
-            "id" : "107",
-            "sourceId" : "28",
-            "tags" : "Relationship,Async"
-          }, {
-            "description" : "Поток событий",
-            "destinationId" : "30",
-            "id" : "108",
-            "sourceId" : "28",
+            "description" : "События оплаты (OrderPaid, Failed)",
+            "destinationId" : "14",
+            "id" : "133",
+            "sourceId" : "38",
             "tags" : "Relationship,Async"
           } ],
-          "tags" : "Element,Component,Queue",
-          "technology" : "Kafka"
-        }, {
-          "description" : "Push и SMS рассылка",
-          "documentation" : { },
-          "id" : "29",
-          "name" : "NotificationService",
-          "properties" : {
-            "structurizr.dsl.identifier" : "notifSvc"
-          },
-          "relationships" : [ {
-            "description" : "Push и SMS",
-            "destinationId" : "7",
-            "id" : "109",
-            "sourceId" : "29",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component"
-        }, {
-          "description" : "Метрики, алерты, дашборды",
-          "documentation" : { },
-          "id" : "30",
-          "name" : "MetricsService",
-          "properties" : {
-            "structurizr.dsl.identifier" : "metricsSvc"
-          },
-          "tags" : "Element,Component"
+          "tags" : "Element,Component,Sync",
+          "technology" : "Debezium / Go"
         } ],
         "description" : "Checkout, жизненный цикл заказа, оплаты, возвраты и выплаты",
         "documentation" : { },
-        "id" : "23",
+        "id" : "30",
         "name" : "Заказы и платежи",
         "properties" : {
           "structurizr.dsl.identifier" : "ordersGroup",
@@ -675,129 +870,215 @@
         },
         "relationships" : [ {
           "description" : "Корзина и промокод",
-          "destinationId" : "36",
-          "id" : "64",
-          "sourceId" : "23",
+          "destinationId" : "48",
+          "id" : "77",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
           "description" : "Стоп-лист и новые заказы",
-          "destinationId" : "17",
-          "id" : "65",
-          "sourceId" : "23",
+          "destinationId" : "20",
+          "id" : "78",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
           "description" : "Заказ на доставку",
-          "destinationId" : "31",
-          "id" : "66",
-          "sourceId" : "23",
+          "destinationId" : "39",
+          "id" : "79",
+          "sourceId" : "30",
           "tags" : "Relationship,Async"
         }, {
           "description" : "Оплаты, возвраты, выплаты",
           "destinationId" : "5",
-          "id" : "68",
-          "sourceId" : "23",
+          "id" : "81",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
           "description" : "Push и SMS по статусам",
           "destinationId" : "7",
-          "id" : "70",
-          "sourceId" : "23",
+          "id" : "83",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
-          "description" : "Стоп-лист и новые заказы",
-          "destinationId" : "19",
-          "id" : "86",
-          "sourceId" : "23",
+          "description" : "Финальная проверка стоп-листа (checkout)",
+          "destinationId" : "23",
+          "id" : "101",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
-          "description" : "Заказ на доставку",
-          "destinationId" : "32",
-          "id" : "111",
-          "sourceId" : "23",
-          "tags" : "Relationship,Async"
-        }, {
-          "description" : "Состав корзины",
-          "destinationId" : "37",
-          "id" : "118",
-          "sourceId" : "23",
+          "description" : "Получение актуальной корзины",
+          "destinationId" : "49",
+          "id" : "154",
+          "sourceId" : "30",
           "tags" : "Relationship"
         }, {
-          "description" : "Проверка промокода",
-          "destinationId" : "39",
-          "id" : "119",
-          "sourceId" : "23",
+          "description" : "Валидация и списание промокода",
+          "destinationId" : "51",
+          "id" : "155",
+          "sourceId" : "30",
           "tags" : "Relationship"
         } ],
         "tags" : "Element,Container"
       }, {
         "components" : [ {
-          "description" : "Matching, GPS 50K, трекинг",
+          "description" : "Приём 50K GPS каждые 3..5с (~10..17K/с, адаптивно 3G), live-пуш < 1с и fallback на последнюю позицию",
           "documentation" : { },
-          "id" : "32",
+          "id" : "40",
+          "name" : "TrackingService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "trackingSvc"
+          },
+          "relationships" : [ {
+            "description" : "Write горячий GPS / Read последняя позиция",
+            "destinationId" : "41",
+            "id" : "141",
+            "sourceId" : "40",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Пересчёт ETA в реальном времени",
+            "destinationId" : "45",
+            "id" : "142",
+            "sourceId" : "40",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Агрегированные события трекинга",
+            "destinationId" : "14",
+            "id" : "143",
+            "sourceId" : "40",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Go"
+        }, {
+          "description" : "Горячие координаты курьеров и последняя известная позиция (TTL)",
+          "documentation" : { },
+          "id" : "41",
+          "name" : "Tracking Store",
+          "properties" : {
+            "structurizr.dsl.identifier" : "trackingStore"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "Redis GEO"
+        }, {
+          "description" : "Подбор курьера < 10с (JIT во время готовки), batch 2..3, транспорт/кондиционер ОАЭ, лимит наличных",
+          "documentation" : { },
+          "id" : "42",
+          "name" : "MatchingService",
+          "properties" : {
+            "structurizr.dsl.identifier" : "matchingSvc"
+          },
+          "relationships" : [ {
+            "description" : "Поиск свободных курьеров рядом (Redis GEO)",
+            "destinationId" : "41",
+            "id" : "144",
+            "sourceId" : "42",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Проверка смены, транспорта/ОАЭ, лимита наличных",
+            "destinationId" : "44",
+            "id" : "145",
+            "sourceId" : "42",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Матрица расстояний и ETA до ресторана",
+            "destinationId" : "45",
+            "id" : "146",
+            "sourceId" : "42",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Назначение или переназначение оффера",
+            "destinationId" : "43",
+            "id" : "147",
+            "sourceId" : "42",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Go"
+        }, {
+          "description" : "Смены курьеров, статусы забора/доставки, подтверждение наличной оплаты",
+          "documentation" : { },
+          "id" : "43",
           "name" : "DeliveryService",
           "properties" : {
             "structurizr.dsl.identifier" : "deliverySvc"
           },
           "relationships" : [ {
-            "description" : "RW (GPS / статусы)",
-            "destinationId" : "33",
-            "id" : "113",
-            "sourceId" : "32",
+            "description" : "RW (смены, назначения, наличные)",
+            "destinationId" : "44",
+            "id" : "148",
+            "sourceId" : "43",
             "tags" : "Relationship"
           }, {
-            "description" : "Маршрут и ETA",
-            "destinationId" : "34",
-            "id" : "114",
-            "sourceId" : "32",
-            "tags" : "Relationship"
+            "description" : "События доставки (PickedUp, Delivered)",
+            "destinationId" : "14",
+            "id" : "149",
+            "sourceId" : "43",
+            "tags" : "Relationship,Async"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
         }, {
-          "description" : "PG · GPS (KV)",
+          "description" : "Назначения, смены, история доставок и наличный баланс курьеров",
           "documentation" : { },
-          "id" : "33",
+          "id" : "44",
           "name" : "Delivery DB",
           "properties" : {
             "structurizr.dsl.identifier" : "deliveryDb"
           },
           "tags" : "Element,Component,Database",
-          "technology" : "PostgreSQL / KV"
+          "technology" : "PostgreSQL"
         }, {
-          "description" : "Зоны доставки, геокодер, ETA",
+          "description" : "Полигоны доставки, расчёт ETA, адаптер карт (2GIS/Google/OSM) и ориентиры Африки",
           "documentation" : { },
-          "id" : "34",
+          "id" : "45",
           "name" : "GeoService",
           "properties" : {
             "structurizr.dsl.identifier" : "geoSvc"
           },
           "relationships" : [ {
-            "description" : "RW",
-            "destinationId" : "35",
-            "id" : "115",
-            "sourceId" : "34",
+            "description" : "Read / Write кэш адресов и маршрутов",
+            "destinationId" : "47",
+            "id" : "150",
+            "sourceId" : "45",
             "tags" : "Relationship"
           }, {
-            "description" : "Геокодер, карты, маршруты",
+            "description" : "Read полигоны зон (PostGIS)",
+            "destinationId" : "46",
+            "id" : "151",
+            "sourceId" : "45",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Геокодирование, тайлы, маршруты, пробки",
             "destinationId" : "6",
-            "id" : "116",
-            "sourceId" : "34",
+            "id" : "152",
+            "sourceId" : "45",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Go"
         }, {
-          "description" : "PostGIS · KV",
+          "description" : "Координаты ресторанов, часы работы и полигоны зон доставки",
           "documentation" : { },
-          "id" : "35",
-          "name" : "Geo DB & Cache",
+          "id" : "46",
+          "name" : "Geo DB",
           "properties" : {
             "structurizr.dsl.identifier" : "geoDb"
           },
           "tags" : "Element,Component,Database",
-          "technology" : "PostGIS / KV"
+          "technology" : "PostgreSQL PostGIS"
+        }, {
+          "description" : "Кэш геокодирования адресов, ориентиров и матриц маршрутов",
+          "documentation" : { },
+          "id" : "47",
+          "name" : "Geo Cache",
+          "properties" : {
+            "structurizr.dsl.identifier" : "geoCache"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "Redis"
         } ],
         "description" : "Matching, GPS 50K, трекинг, зоны доставки, маршруты и ETA",
         "documentation" : { },
-        "id" : "31",
+        "id" : "39",
         "name" : "Доставка и гео",
         "properties" : {
           "structurizr.dsl.identifier" : "deliveryGroup",
@@ -806,74 +1087,98 @@
         "relationships" : [ {
           "description" : "Карты, геокодер, маршруты",
           "destinationId" : "6",
-          "id" : "67",
-          "sourceId" : "31",
+          "id" : "80",
+          "sourceId" : "39",
           "tags" : "Relationship"
         } ],
         "tags" : "Element,Container"
       }, {
         "components" : [ {
-          "description" : "Корзина пользователя",
+          "description" : "Корзина пользователя, пересчёт при изменении состава",
           "documentation" : { },
-          "id" : "37",
+          "id" : "49",
           "name" : "BinService",
           "properties" : {
             "structurizr.dsl.identifier" : "binSvc"
           },
           "relationships" : [ {
-            "description" : "RW",
-            "destinationId" : "38",
-            "id" : "121",
-            "sourceId" : "37",
+            "description" : "RW (TTL корзина)",
+            "destinationId" : "50",
+            "id" : "157",
+            "sourceId" : "49",
             "tags" : "Relationship"
           }, {
-            "description" : "Расчёт скидки",
-            "destinationId" : "39",
-            "id" : "122",
-            "sourceId" : "37",
+            "description" : "Проверка стоп-листа при добавлении",
+            "destinationId" : "20",
+            "id" : "158",
+            "sourceId" : "49",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Предварительный расчёт скидки",
+            "destinationId" : "51",
+            "id" : "159",
+            "sourceId" : "49",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
         }, {
-          "description" : "Шардирование по user_id",
+          "description" : "Эфемерное хранение корзин с TTL (быстрый доступ без тяжёлого шардинга PG)",
           "documentation" : { },
-          "id" : "38",
+          "id" : "50",
           "name" : "Bin DB",
           "properties" : {
             "structurizr.dsl.identifier" : "binDb"
           },
           "tags" : "Element,Component,Database",
-          "technology" : "PostgreSQL"
+          "technology" : "Redis Cluster"
         }, {
-          "description" : "Промокоды, акции",
+          "description" : "Промокоды, кэшбек, реферальная программа и антифрод-проверки (NFR5)",
           "documentation" : { },
-          "id" : "39",
+          "id" : "51",
           "name" : "PromoService",
           "properties" : {
             "structurizr.dsl.identifier" : "promoSvc"
           },
           "relationships" : [ {
-            "description" : "Read",
-            "destinationId" : "40",
-            "id" : "123",
-            "sourceId" : "39",
+            "description" : "RW (правила, кэшбек, рефералы)",
+            "destinationId" : "52",
+            "id" : "160",
+            "sourceId" : "51",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Атомарные лимиты и антифрод-счётчики",
+            "destinationId" : "53",
+            "id" : "161",
+            "sourceId" : "51",
             "tags" : "Relationship"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Python / FastAPI"
         }, {
-          "description" : "Промокоды и правила акций",
+          "description" : "Правила акций, кэшбек-счета и история применений",
           "documentation" : { },
-          "id" : "40",
+          "id" : "52",
           "name" : "Promo DB",
           "properties" : {
             "structurizr.dsl.identifier" : "promoDb"
           },
           "tags" : "Element,Component,Database",
           "technology" : "PostgreSQL"
+        }, {
+          "description" : "Атомарные счётчики лимитов промокодов и защита от накруток",
+          "documentation" : { },
+          "id" : "53",
+          "name" : "Promo Limits Cache",
+          "properties" : {
+            "structurizr.dsl.identifier" : "promoLimitsCache"
+          },
+          "tags" : "Element,Component,Database",
+          "technology" : "Redis"
         } ],
         "description" : "Корзина пользователя, промокоды, акции и лояльность",
         "documentation" : { },
-        "id" : "36",
+        "id" : "48",
         "name" : "Корзина и промо",
         "properties" : {
           "structurizr.dsl.identifier" : "cartGroup",
@@ -884,7 +1189,7 @@
       "description" : "Международная платформа доставки еды (55+ городов, 5 стран). Команда разработки: 30 человек",
       "documentation" : {
         "decisions" : [ {
-          "content" : "\n# Первая архитектура T-Delivery\n\n## Драйверы решения\n\n- Производительность чтения: `< 300ms` на 10,000 RPS и устойчивость к флешмобам `x100`.\n- Актуальность данных: стоп-лист `< 30с`, цены и описания `< 5 мин`.\n- Изоляция чтения и записи: пики просмотров витрины не должны блокировать работу ресторанов и checkout.\n- Географическое масштабирование по 4 рынкам и запуск нового города за 1 неделю.\n- Ограничение команды (30 человек) и бюджета стартапа.\n\n## Рассмотренные варианты\n\n## Шардирование и распределение БД\n\n### 1. Единый PostgreSQL с read-репликами и Redis-кэшем\n\nПлюсы:\n- минимальная сложность эксплуатации; \n- привычный стек; \n- согласованность без отдельного контура репликации\n\nМинусы:\n- постоянное выполнения JOIN не справится с RPS\n- не позволяет сочетать форматы данных\n- без кластеризации все ляжет\n\n\n### 2. CQRS с PostgreSQL (write) + CDC + шардированная MongoDB / KV-кэш / S3 CDN (read)\n\nПлюсы:\n- разделение нагрузки чтения и записи\n- привычный стек; \n- согласованность без отдельного контура репликации\n\nМинусы:\n- постоянное выполнения JOIN не справится с RPS\n- не позволяет сочетать форматы данных\n- без кластеризации все ляжет\n\n\n## Решение\n",
+          "content" : "\n# Первая архитектура T-Delivery\n\n## Драйверы решения\n\n- Производительность чтения: `< 300ms` на 10,000 RPS и устойчивость к флешмобам `x100`.\n- Актуальность данных: стоп-лист `< 30с`, цены и описания `< 5 мин`.\n- Изоляция чтения и записи: пики просмотров витрины не должны блокировать работу ресторанов и checkout.\n- Географическое масштабирование по 4 рынкам и запуск нового города за 1 неделю.\n- Ограничение команды (30 человек) и бюджета стартапа.\n\n## Рассмотренные варианты\n\n## Шардирование и распределение БД\n\n### 1. Единый PostgreSQL с read-репликами и Redis-кэшем\n\nПлюсы:\n- минимальная сложность эксплуатации; \n- привычный стек; \n- согласованность без отдельного контура репликации\n\nМинусы:\n- постоянное выполнения JOIN не справится с RPS\n- не позволяет сочетать форматы данных\n- без кластеризации все ляжет\n\n\n### 2. CQRS с PostgreSQL (write) + CDC + шардированная MongoDB / KV-кэш / S3 CDN (read)\n\nПлюсы:\n- разделение нагрузки чтения и записи\n- раделение данных по предназначенным хранилищам \n\nМинусы:\n- обеспечение согласованности и выполнение транзакций\n- усложнение эксплуатации и сопровождения\n- больше технологий\n\n## Решение\n\nИспользовать CQRS с PostgreSQL (write) + CDC + шардированная MongoDB / KV-кэш / S3 CDN (read) для обеспечния необходимой отзывчивости системы.\n",
           "date" : "2026-12-21T21:00:00Z",
           "format" : "Markdown",
           "id" : "1",
@@ -901,25 +1206,25 @@
       "relationships" : [ {
         "description" : "Проводит оплаты, возвраты, выплаты",
         "destinationId" : "5",
-        "id" : "45",
+        "id" : "58",
         "sourceId" : "9",
         "tags" : "Relationship"
       }, {
         "description" : "Запрашивает карты, геокодирование, маршруты и дорожную обстановку",
         "destinationId" : "6",
-        "id" : "47",
+        "id" : "60",
         "sourceId" : "9",
         "tags" : "Relationship"
       }, {
         "description" : "Отправляет push-уведомления, SMS",
         "destinationId" : "7",
-        "id" : "48",
+        "id" : "61",
         "sourceId" : "9",
         "tags" : "Relationship"
       }, {
         "description" : "Выполняет внешнюю OAuth-авторизацию пользователей",
         "destinationId" : "8",
-        "id" : "49",
+        "id" : "62",
         "sourceId" : "9",
         "tags" : "Relationship"
       } ],
@@ -929,404 +1234,876 @@
   },
   "name" : "T-Delivery",
   "properties" : {
-    "structurizr.inspection.error" : "102",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "128",
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
     "componentViews" : [ {
-      "containerId" : "14",
+      "containerId" : "15",
       "description" : "T-Delivery · C4 L2 · Точка входа и доступ",
+      "dimensions" : {
+        "height" : 3106,
+        "width" : 5000
+      },
       "elements" : [ {
         "id" : "7",
-        "x" : 0,
-        "y" : 0
+        "x" : 1640,
+        "y" : 230
       }, {
         "id" : "8",
-        "x" : 0,
-        "y" : 0
+        "x" : 2210,
+        "y" : 135
       }, {
         "id" : "10",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 842
       }, {
         "id" : "11",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 1192
       }, {
         "id" : "12",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 1551
       }, {
         "id" : "13",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "15",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 1901
       }, {
         "id" : "16",
-        "x" : 0,
-        "y" : 0
+        "x" : 1089,
+        "y" : 1345
       }, {
         "id" : "17",
-        "x" : 0,
-        "y" : 0
+        "x" : 1879,
+        "y" : 1345
       }, {
-        "id" : "23",
-        "x" : 0,
-        "y" : 0
+        "id" : "18",
+        "x" : 2120,
+        "y" : 915
       }, {
-        "id" : "31",
-        "x" : 0,
-        "y" : 0
+        "id" : "19",
+        "x" : 2840,
+        "y" : 885
       }, {
-        "id" : "36",
-        "x" : 0,
-        "y" : 0
+        "id" : "20",
+        "x" : 2745,
+        "y" : 1850
+      }, {
+        "id" : "30",
+        "x" : 1400,
+        "y" : 1920
+      }, {
+        "id" : "39",
+        "x" : 3745,
+        "y" : 1305
+      }, {
+        "id" : "48",
+        "x" : 2295,
+        "y" : 2440
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C4_L2_Edge",
       "name" : "Component View: Платформа T-Delivery - Точка входа и доступ",
       "order" : 3,
       "relationships" : [ {
-        "id" : "62"
+        "id" : "75",
+        "vertices" : [ {
+          "x" : 3465,
+          "y" : 1745
+        } ]
       }, {
-        "id" : "63"
+        "id" : "76",
+        "vertices" : [ {
+          "x" : 2835,
+          "y" : 2275
+        } ]
       }, {
-        "id" : "64"
+        "id" : "77",
+        "vertices" : [ {
+          "x" : 2195,
+          "y" : 2430
+        } ]
       }, {
-        "id" : "65"
+        "id" : "78",
+        "vertices" : [ {
+          "x" : 2405,
+          "y" : 2080
+        } ]
       }, {
-        "id" : "66"
+        "id" : "79",
+        "vertices" : [ {
+          "x" : 3360,
+          "y" : 2165
+        } ]
       }, {
-        "id" : "70"
+        "id" : "83",
+        "vertices" : [ {
+          "x" : 1625,
+          "y" : 1195
+        } ]
       }, {
-        "id" : "73"
+        "id" : "86",
+        "vertices" : [ {
+          "x" : 950,
+          "y" : 1085
+        } ]
       }, {
-        "id" : "74"
+        "id" : "87",
+        "vertices" : [ {
+          "x" : 1039,
+          "y" : 1342
+        } ]
       }, {
-        "id" : "75"
+        "id" : "88",
+        "vertices" : [ {
+          "x" : 910,
+          "y" : 1600
+        } ]
       }, {
-        "id" : "76"
+        "id" : "89",
+        "vertices" : [ {
+          "x" : 890,
+          "y" : 1870
+        } ]
       }, {
-        "id" : "77"
+        "id" : "90"
       }, {
-        "id" : "78"
+        "id" : "91",
+        "vertices" : [ {
+          "x" : 2240,
+          "y" : 1290
+        } ]
       }, {
-        "id" : "79"
+        "id" : "92",
+        "vertices" : [ {
+          "x" : 2715,
+          "y" : 1035
+        } ]
       }, {
-        "id" : "80"
+        "id" : "93",
+        "vertices" : [ {
+          "x" : 2370,
+          "y" : 695
+        } ]
       }, {
-        "id" : "81"
+        "id" : "94",
+        "vertices" : [ {
+          "x" : 2080,
+          "y" : 705
+        } ]
       }, {
-        "id" : "82"
+        "id" : "95",
+        "vertices" : [ {
+          "x" : 2510,
+          "y" : 1715
+        } ]
       }, {
-        "id" : "83"
+        "id" : "96",
+        "vertices" : [ {
+          "x" : 1830,
+          "y" : 1835
+        } ]
+      }, {
+        "id" : "97",
+        "vertices" : [ {
+          "x" : 3310,
+          "y" : 1455
+        } ]
+      }, {
+        "id" : "98",
+        "vertices" : [ {
+          "x" : 2285,
+          "y" : 1990
+        } ]
       } ]
     }, {
-      "containerId" : "17",
+      "containerId" : "20",
       "description" : "T-Delivery · C4 L2 · Каталог и рестораны (CQRS + CDC)",
+      "dimensions" : {
+        "height" : 2913,
+        "width" : 6680
+      },
       "elements" : [ {
         "id" : "14",
-        "x" : 0,
-        "y" : 0
+        "x" : 2845,
+        "y" : 2295
       }, {
-        "id" : "18",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "19",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "20",
-        "x" : 0,
-        "y" : 0
+        "id" : "15",
+        "x" : 250,
+        "y" : 1240
       }, {
         "id" : "21",
-        "x" : 0,
-        "y" : 0
+        "x" : 1090,
+        "y" : 552
       }, {
         "id" : "22",
-        "x" : 0,
-        "y" : 0
+        "x" : 1880,
+        "y" : 665
       }, {
         "id" : "23",
-        "x" : 0,
-        "y" : 0
+        "x" : 3465,
+        "y" : 1370
       }, {
-        "id" : "31",
-        "x" : 0,
-        "y" : 0
+        "id" : "24",
+        "x" : 4300,
+        "y" : 942
       }, {
-        "id" : "36",
-        "x" : 0,
-        "y" : 0
+        "id" : "25",
+        "x" : 4300,
+        "y" : 375
+      }, {
+        "id" : "26",
+        "x" : 4480,
+        "y" : 1330
+      }, {
+        "id" : "27",
+        "x" : 5090,
+        "y" : 942
+      }, {
+        "id" : "28",
+        "x" : 5890,
+        "y" : 595
+      }, {
+        "id" : "29",
+        "x" : 5900,
+        "y" : 1105
+      }, {
+        "id" : "30",
+        "x" : 1690,
+        "y" : 2525
+      }, {
+        "id" : "39",
+        "x" : 1760,
+        "y" : 1980
+      }, {
+        "id" : "48",
+        "x" : 865,
+        "y" : 2560
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C4_L2_Catalog",
       "name" : "Component View: Платформа T-Delivery - Каталог и рестораны",
       "order" : 4,
       "relationships" : [ {
-        "id" : "59"
+        "id" : "100",
+        "vertices" : [ {
+          "x" : 2050,
+          "y" : 1500
+        } ]
       }, {
-        "id" : "60"
+        "id" : "101",
+        "vertices" : [ {
+          "x" : 2910,
+          "y" : 1970
+        } ]
       }, {
-        "id" : "61"
+        "id" : "102",
+        "vertices" : [ {
+          "x" : 3305,
+          "y" : 2020
+        } ]
       }, {
-        "id" : "64"
+        "id" : "103",
+        "vertices" : [ {
+          "x" : 3040,
+          "y" : 223
+        }, {
+          "x" : 4860,
+          "y" : 245
+        } ]
       }, {
-        "id" : "66"
+        "id" : "104",
+        "vertices" : [ {
+          "x" : 4205,
+          "y" : 235
+        } ]
       }, {
-        "id" : "84"
+        "id" : "105",
+        "vertices" : [ {
+          "x" : 2910,
+          "y" : 415
+        } ]
       }, {
-        "id" : "85"
+        "id" : "106",
+        "vertices" : [ {
+          "x" : 2920,
+          "y" : 675
+        } ]
       }, {
-        "id" : "86"
+        "id" : "107",
+        "vertices" : [ {
+          "x" : 1735,
+          "y" : 760
+        } ]
       }, {
-        "id" : "87"
+        "id" : "108",
+        "vertices" : [ {
+          "x" : 1715,
+          "y" : 1395
+        } ]
       }, {
-        "id" : "88"
+        "id" : "109",
+        "vertices" : [ {
+          "x" : 1465,
+          "y" : 1920
+        } ]
       }, {
-        "id" : "89"
+        "id" : "110",
+        "vertices" : [ {
+          "x" : 4050,
+          "y" : 745
+        } ]
       }, {
-        "id" : "90"
+        "id" : "111",
+        "vertices" : [ {
+          "x" : 2500,
+          "y" : 1965
+        } ]
       }, {
-        "id" : "91"
+        "id" : "112",
+        "vertices" : [ {
+          "x" : 4130,
+          "y" : 1320
+        } ]
       }, {
-        "id" : "92"
+        "id" : "113",
+        "vertices" : [ {
+          "x" : 4105,
+          "y" : 1000
+        } ]
       }, {
-        "id" : "93"
+        "id" : "114",
+        "vertices" : [ {
+          "x" : 4080,
+          "y" : 1497
+        } ]
+      }, {
+        "id" : "115",
+        "vertices" : [ {
+          "x" : 3410,
+          "y" : 2125
+        } ]
+      }, {
+        "id" : "116"
+      }, {
+        "id" : "117",
+        "vertices" : [ {
+          "x" : 5725,
+          "y" : 1165
+        } ]
+      }, {
+        "id" : "118",
+        "vertices" : [ {
+          "x" : 5705,
+          "y" : 930
+        } ]
+      }, {
+        "id" : "72",
+        "vertices" : [ {
+          "x" : 1300,
+          "y" : 1947
+        } ]
+      }, {
+        "id" : "73",
+        "vertices" : [ {
+          "x" : 900,
+          "y" : 1880
+        } ]
+      }, {
+        "id" : "74",
+        "vertices" : [ {
+          "x" : 815,
+          "y" : 2180
+        } ]
+      }, {
+        "id" : "77",
+        "vertices" : [ {
+          "x" : 1505,
+          "y" : 2675
+        } ]
+      }, {
+        "id" : "79",
+        "vertices" : [ {
+          "x" : 1955,
+          "y" : 2450
+        } ]
+      }, {
+        "id" : "99",
+        "vertices" : [ {
+          "x" : 840,
+          "y" : 895
+        } ]
       } ]
     }, {
-      "containerId" : "23",
+      "containerId" : "30",
       "description" : "T-Delivery · C4 L2 · Заказы и платежи",
+      "dimensions" : {
+        "height" : 2587,
+        "width" : 6580
+      },
       "elements" : [ {
         "id" : "5",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "7",
-        "x" : 0,
-        "y" : 0
+        "x" : 199,
+        "y" : 939
       }, {
         "id" : "14",
-        "x" : 0,
-        "y" : 0
+        "x" : 3430,
+        "y" : 1650
       }, {
-        "id" : "17",
-        "x" : 0,
-        "y" : 0
+        "id" : "15",
+        "x" : 3755,
+        "y" : 1970
       }, {
-        "id" : "24",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "25",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "26",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "27",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "28",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "29",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "30",
-        "x" : 0,
-        "y" : 0
+        "id" : "20",
+        "x" : 4730,
+        "y" : 1825
       }, {
         "id" : "31",
-        "x" : 0,
-        "y" : 0
+        "x" : 4560,
+        "y" : 970
+      }, {
+        "id" : "32",
+        "x" : 4240,
+        "y" : 260
+      }, {
+        "id" : "33",
+        "x" : 5435,
+        "y" : 695
+      }, {
+        "id" : "34",
+        "x" : 4950,
+        "y" : 315
+      }, {
+        "id" : "35",
+        "x" : 1110,
+        "y" : 1040
       }, {
         "id" : "36",
-        "x" : 0,
-        "y" : 0
+        "x" : 2935,
+        "y" : 345
+      }, {
+        "id" : "37",
+        "x" : 1879,
+        "y" : 1166
+      }, {
+        "id" : "38",
+        "x" : 2615,
+        "y" : 1165
+      }, {
+        "id" : "48",
+        "x" : 5829,
+        "y" : 1916
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C4_L2_Orders",
       "name" : "Component View: Платформа T-Delivery - Заказы и платежи",
       "order" : 5,
       "relationships" : [ {
-        "id" : "100"
+        "id" : "119",
+        "vertices" : [ {
+          "x" : 4375,
+          "y" : 1630
+        } ]
       }, {
-        "id" : "101"
+        "id" : "120",
+        "vertices" : [ {
+          "x" : 4200,
+          "y" : 1150
+        } ]
       }, {
-        "id" : "102"
+        "id" : "121",
+        "vertices" : [ {
+          "x" : 4640,
+          "y" : 795
+        } ]
       }, {
-        "id" : "103"
+        "id" : "122",
+        "vertices" : [ {
+          "x" : 5390,
+          "y" : 1555
+        } ]
       }, {
-        "id" : "104"
+        "id" : "123",
+        "vertices" : [ {
+          "x" : 4865,
+          "y" : 1560
+        } ]
       }, {
-        "id" : "105"
+        "id" : "124",
+        "vertices" : [ {
+          "x" : 2825,
+          "y" : 1030
+        } ]
       }, {
-        "id" : "106"
+        "id" : "125",
+        "vertices" : [ {
+          "x" : 5190,
+          "y" : 1010
+        } ]
       }, {
-        "id" : "107"
+        "id" : "126",
+        "vertices" : [ {
+          "x" : 5555,
+          "y" : 530
+        } ]
       }, {
-        "id" : "108"
+        "id" : "127",
+        "vertices" : [ {
+          "x" : 4225,
+          "y" : 1140
+        } ]
       }, {
-        "id" : "109"
+        "id" : "128",
+        "vertices" : [ {
+          "x" : 4225,
+          "y" : 1460
+        } ]
       }, {
-        "id" : "58"
+        "id" : "129",
+        "vertices" : [ {
+          "x" : 1705,
+          "y" : 1316
+        } ]
       }, {
-        "id" : "59"
+        "id" : "130",
+        "vertices" : [ {
+          "x" : 875,
+          "y" : 1135
+        } ]
       }, {
-        "id" : "61"
+        "id" : "131",
+        "vertices" : [ {
+          "x" : 835,
+          "y" : 1220
+        } ]
       }, {
-        "id" : "62"
+        "id" : "132"
       }, {
-        "id" : "63"
+        "id" : "133",
+        "vertices" : [ {
+          "x" : 3230,
+          "y" : 1530
+        } ]
       }, {
-        "id" : "71"
+        "id" : "134",
+        "vertices" : [ {
+          "x" : 2605,
+          "y" : 900
+        } ]
       }, {
-        "id" : "94"
+        "id" : "135",
+        "vertices" : [ {
+          "x" : 1680,
+          "y" : 680
+        } ]
       }, {
-        "id" : "95"
+        "id" : "136",
+        "vertices" : [ {
+          "x" : 3375,
+          "y" : 1095
+        } ]
       }, {
-        "id" : "96"
+        "id" : "71",
+        "vertices" : [ {
+          "x" : 4470,
+          "y" : 2040
+        } ]
       }, {
-        "id" : "97"
+        "id" : "74",
+        "vertices" : [ {
+          "x" : 5030,
+          "y" : 2255
+        } ]
       }, {
-        "id" : "98"
-      }, {
-        "id" : "99"
+        "id" : "76",
+        "vertices" : [ {
+          "x" : 5465,
+          "y" : 2010
+        } ]
       } ]
     }, {
-      "containerId" : "31",
+      "containerId" : "39",
       "description" : "T-Delivery · C4 L2 · Доставка и гео",
+      "dimensions" : {
+        "height" : 3314,
+        "width" : 5000
+      },
       "elements" : [ {
         "id" : "6",
-        "x" : 0,
-        "y" : 0
+        "x" : 3415,
+        "y" : 3090
       }, {
         "id" : "14",
-        "x" : 0,
-        "y" : 0
+        "x" : 2085,
+        "y" : 160
       }, {
-        "id" : "17",
-        "x" : 0,
-        "y" : 0
+        "id" : "15",
+        "x" : 249,
+        "y" : 1529
       }, {
-        "id" : "23",
-        "x" : 0,
-        "y" : 0
+        "id" : "20",
+        "x" : 1755,
+        "y" : 2855
       }, {
-        "id" : "32",
-        "x" : 0,
-        "y" : 0
+        "id" : "40",
+        "x" : 1089,
+        "y" : 949
       }, {
-        "id" : "33",
-        "x" : 0,
-        "y" : 0
+        "id" : "41",
+        "x" : 2410,
+        "y" : 590
       }, {
-        "id" : "34",
-        "x" : 0,
-        "y" : 0
+        "id" : "42",
+        "x" : 2280,
+        "y" : 1475
       }, {
-        "id" : "35",
-        "x" : 0,
-        "y" : 0
+        "id" : "43",
+        "x" : 3330,
+        "y" : 1005
+      }, {
+        "id" : "44",
+        "x" : 4249,
+        "y" : 1472
+      }, {
+        "id" : "45",
+        "x" : 3459,
+        "y" : 1970
+      }, {
+        "id" : "46",
+        "x" : 4249,
+        "y" : 1893
+      }, {
+        "id" : "47",
+        "x" : 4249,
+        "y" : 2243
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C4_L2_Delivery",
       "name" : "Component View: Платформа T-Delivery - Доставка и гео",
       "order" : 6,
       "relationships" : [ {
-        "id" : "110"
+        "id" : "137",
+        "vertices" : [ {
+          "x" : 735,
+          "y" : 1485
+        } ]
       }, {
-        "id" : "111"
+        "id" : "138",
+        "vertices" : [ {
+          "x" : 2095,
+          "y" : 2090
+        } ]
       }, {
-        "id" : "112"
+        "id" : "139",
+        "vertices" : [ {
+          "x" : 2990,
+          "y" : 2830
+        } ]
       }, {
-        "id" : "113"
+        "id" : "140",
+        "vertices" : [ {
+          "x" : 2195,
+          "y" : 995
+        } ]
       }, {
-        "id" : "114"
+        "id" : "141",
+        "vertices" : [ {
+          "x" : 1805,
+          "y" : 815
+        } ]
       }, {
-        "id" : "115"
+        "id" : "142",
+        "vertices" : [ {
+          "x" : 2430,
+          "y" : 1955
+        } ]
       }, {
-        "id" : "116"
+        "id" : "143",
+        "vertices" : [ {
+          "x" : 1655,
+          "y" : 620
+        } ]
       }, {
-        "id" : "58"
+        "id" : "144",
+        "vertices" : [ {
+          "x" : 2635,
+          "y" : 1125
+        } ]
       }, {
-        "id" : "60"
+        "id" : "145",
+        "vertices" : [ {
+          "x" : 3535,
+          "y" : 1635
+        } ]
       }, {
-        "id" : "65"
+        "id" : "146",
+        "vertices" : [ {
+          "x" : 3255,
+          "y" : 1955
+        } ]
+      }, {
+        "id" : "147",
+        "vertices" : [ {
+          "x" : 2960,
+          "y" : 1365
+        } ]
+      }, {
+        "id" : "148",
+        "vertices" : [ {
+          "x" : 4079,
+          "y" : 1451
+        } ]
+      }, {
+        "id" : "149",
+        "vertices" : [ {
+          "x" : 3230,
+          "y" : 570
+        } ]
+      }, {
+        "id" : "150",
+        "vertices" : [ {
+          "x" : 4075,
+          "y" : 2290
+        } ]
+      }, {
+        "id" : "151",
+        "vertices" : [ {
+          "x" : 4079,
+          "y" : 2043
+        } ]
+      }, {
+        "id" : "152",
+        "vertices" : [ {
+          "x" : 3684,
+          "y" : 2860
+        } ]
+      }, {
+        "id" : "71",
+        "vertices" : [ {
+          "x" : 865,
+          "y" : 2705
+        } ]
       } ]
     }, {
-      "containerId" : "36",
+      "containerId" : "48",
       "description" : "T-Delivery · C4 L2 · Корзина и промо",
+      "dimensions" : {
+        "height" : 1885,
+        "width" : 5000
+      },
       "elements" : [ {
-        "id" : "14",
-        "x" : 0,
-        "y" : 0
+        "id" : "15",
+        "x" : 249,
+        "y" : 478
       }, {
-        "id" : "17",
-        "x" : 0,
-        "y" : 0
+        "id" : "20",
+        "x" : 2669,
+        "y" : 193
       }, {
-        "id" : "23",
-        "x" : 0,
-        "y" : 0
+        "id" : "30",
+        "x" : 1039,
+        "y" : 806
       }, {
-        "id" : "37",
-        "x" : 0,
-        "y" : 0
+        "id" : "49",
+        "x" : 1879,
+        "y" : 593
       }, {
-        "id" : "38",
-        "x" : 0,
-        "y" : 0
+        "id" : "50",
+        "x" : 2669,
+        "y" : 593
       }, {
-        "id" : "39",
-        "x" : 0,
-        "y" : 0
+        "id" : "51",
+        "x" : 2590,
+        "y" : 1050
       }, {
-        "id" : "40",
-        "x" : 0,
-        "y" : 0
+        "id" : "52",
+        "x" : 3655,
+        "y" : 815
+      }, {
+        "id" : "53",
+        "x" : 3660,
+        "y" : 1140
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C4_L2_Cart",
       "name" : "Component View: Платформа T-Delivery - Корзина и промо",
       "order" : 7,
       "relationships" : [ {
-        "id" : "117"
+        "id" : "153",
+        "vertices" : [ {
+          "x" : 1220,
+          "y" : 685
+        } ]
       }, {
-        "id" : "118"
+        "id" : "154",
+        "vertices" : [ {
+          "x" : 1659,
+          "y" : 856
+        } ]
       }, {
-        "id" : "119"
+        "id" : "155",
+        "vertices" : [ {
+          "x" : 1905,
+          "y" : 1105
+        } ]
       }, {
-        "id" : "120"
+        "id" : "156",
+        "vertices" : [ {
+          "x" : 3280,
+          "y" : 775
+        } ]
       }, {
-        "id" : "121"
+        "id" : "157"
       }, {
-        "id" : "122"
+        "id" : "158",
+        "vertices" : [ {
+          "x" : 2470,
+          "y" : 545
+        } ]
       }, {
-        "id" : "123"
+        "id" : "159",
+        "vertices" : [ {
+          "x" : 2475,
+          "y" : 965
+        } ]
       }, {
-        "id" : "58"
+        "id" : "160",
+        "vertices" : [ {
+          "x" : 3370,
+          "y" : 1060
+        } ]
       }, {
-        "id" : "60"
+        "id" : "161",
+        "vertices" : [ {
+          "x" : 3410,
+          "y" : 1251
+        } ]
       }, {
-        "id" : "65"
+        "id" : "71",
+        "vertices" : [ {
+          "x" : 1685,
+          "y" : 343
+        } ]
+      }, {
+        "id" : "73",
+        "vertices" : [ {
+          "x" : 850,
+          "y" : 790
+        } ]
+      }, {
+        "id" : "78",
+        "vertices" : [ {
+          "x" : 1890,
+          "y" : 455
+        } ]
       } ]
     } ],
     "configuration" : {
-      "lastSavedView" : "C4_L1",
+      "lastSavedView" : "C4_L2_Orders",
+      "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
           "background" : "#1d5fa7",
@@ -1366,6 +2143,12 @@
           "shape" : "Person",
           "stroke" : "#0b4884",
           "tag" : "Person"
+        }, {
+          "background" : "#1d5fa7",
+          "color" : "#ffffff",
+          "metadata" : false,
+          "stroke" : "#0b4884",
+          "tag" : "Platform"
         }, {
           "background" : "#eef5fc",
           "color" : "#0f172a",
@@ -1447,23 +2230,23 @@
         "x" : 772,
         "y" : 783
       }, {
-        "id" : "14",
+        "id" : "15",
         "x" : 1562,
         "y" : 1408
       }, {
-        "id" : "17",
+        "id" : "20",
         "x" : 3110,
         "y" : 1970
       }, {
-        "id" : "23",
+        "id" : "30",
         "x" : 2387,
         "y" : 872
       }, {
-        "id" : "31",
+        "id" : "39",
         "x" : 3120,
         "y" : 1360
       }, {
-        "id" : "36",
+        "id" : "48",
         "x" : 2320,
         "y" : 2425
       } ],
@@ -1472,119 +2255,119 @@
       "name" : "Container View: Платформа T-Delivery",
       "order" : 2,
       "relationships" : [ {
-        "id" : "50"
+        "id" : "63"
       }, {
-        "id" : "51"
+        "id" : "64"
       }, {
-        "id" : "52"
+        "id" : "65"
       }, {
-        "id" : "53"
+        "id" : "66"
       }, {
-        "id" : "54",
+        "id" : "67",
         "vertices" : [ {
           "x" : 1527,
           "y" : 1982
         } ]
       }, {
-        "id" : "55",
+        "id" : "68",
         "vertices" : [ {
           "x" : 1397,
           "y" : 1762
         } ]
       }, {
-        "id" : "56",
+        "id" : "69",
         "vertices" : [ {
           "x" : 1387,
           "y" : 1437
         } ]
       }, {
-        "id" : "57",
+        "id" : "70",
         "vertices" : [ {
           "x" : 1467,
           "y" : 1187
         } ]
       }, {
-        "id" : "58",
+        "id" : "71",
         "vertices" : [ {
           "x" : 2425,
           "y" : 1795
         } ]
       }, {
-        "id" : "59",
+        "id" : "72",
         "vertices" : [ {
           "x" : 2645,
           "y" : 1510
         } ]
       }, {
-        "id" : "60",
+        "id" : "73",
         "vertices" : [ {
           "x" : 2132,
           "y" : 1317
         } ]
       }, {
-        "id" : "61",
+        "id" : "74",
         "vertices" : [ {
           "x" : 2130,
           "y" : 2040
         } ]
       }, {
-        "id" : "62",
+        "id" : "75",
         "vertices" : [ {
           "x" : 3365,
           "y" : 1820
         } ]
       }, {
-        "id" : "63",
+        "id" : "76",
         "vertices" : [ {
           "x" : 2915,
           "y" : 2350
         } ]
       }, {
-        "id" : "64",
+        "id" : "77",
         "vertices" : [ {
           "x" : 2545,
           "y" : 1795
         } ]
       }, {
-        "id" : "65",
+        "id" : "78",
         "vertices" : [ {
           "x" : 2890,
           "y" : 1605
         } ]
       }, {
-        "id" : "66",
+        "id" : "79",
         "vertices" : [ {
           "x" : 2965,
           "y" : 1230
         } ]
       }, {
-        "id" : "67"
+        "id" : "80"
       }, {
-        "id" : "68",
+        "id" : "81",
         "vertices" : [ {
           "x" : 3045,
           "y" : 885
         } ]
       }, {
-        "id" : "69",
+        "id" : "82",
         "vertices" : [ {
           "x" : 2940,
           "y" : 780
         } ]
       }, {
-        "id" : "70",
+        "id" : "83",
         "vertices" : [ {
           "x" : 2430,
           "y" : 790
         } ]
       }, {
-        "id" : "71",
+        "id" : "84",
         "vertices" : [ {
           "x" : 1970,
           "y" : 1045
         } ]
       }, {
-        "id" : "72",
+        "id" : "85",
         "vertices" : [ {
           "x" : 1745,
           "y" : 1080
@@ -1640,55 +2423,55 @@
       "name" : "System Context View: Платформа T-Delivery",
       "order" : 1,
       "relationships" : [ {
-        "id" : "41",
+        "id" : "54",
         "vertices" : [ {
           "x" : 769,
           "y" : 342
         } ]
       }, {
-        "id" : "42",
+        "id" : "55",
         "vertices" : [ {
           "x" : 760,
           "y" : 735
         } ]
       }, {
-        "id" : "43",
+        "id" : "56",
         "vertices" : [ {
           "x" : 780,
           "y" : 1050
         } ]
       }, {
-        "id" : "44",
+        "id" : "57",
         "vertices" : [ {
           "x" : 825,
           "y" : 1305
         } ]
       }, {
-        "id" : "45",
+        "id" : "58",
         "vertices" : [ {
           "x" : 1455,
           "y" : 360
         } ]
       }, {
-        "id" : "46",
+        "id" : "59",
         "vertices" : [ {
           "x" : 1650,
           "y" : 450
         } ]
       }, {
-        "id" : "47",
+        "id" : "60",
         "vertices" : [ {
           "x" : 1559,
           "y" : 767
         } ]
       }, {
-        "id" : "48",
+        "id" : "61",
         "vertices" : [ {
           "x" : 1585,
           "y" : 1115
         } ]
       }, {
-        "id" : "49",
+        "id" : "62",
         "vertices" : [ {
           "x" : 1520,
           "y" : 1325

@@ -7,16 +7,19 @@ workspace "T-Delivery" "Архитектура международной пла
             "structurizr.groupSeparator" "/"
         }
 
+        // Акторы (1:1 с C4 L0)
         customer = person "Клиент" "25 млн зарег. · 8 млн · 1.5 -> 5 млн заказов/день · поиск до 10K RPS (x4, x100)"
         restaurant = person "Ресторан-партнёр" "120,000+ точек в 55+ городах · ~50,000 стоп-листов/день"
         courier = person "Курьер" "80,000+ акт. · 50,000 пик · GPS 3..5с (~10..17K/с)"
         ops = person "Операционная команда и поддержка" "55+ городов, 5 стран"
 
+        // Внешние системы (1:1 с C4 L0)
         extPayments = softwareSystem "Платёжные провайдеры и банки" "Visa/MC/МИР, СБП, Apple/Google Pay, M-Pesa, расчётные банки (5 валют)" "External"
         extMaps = softwareSystem "Картографические и геосервисы" "2GIS, Google Maps, OpenStreetMap" "External"
         extComms = softwareSystem "Провайдеры уведомлений" "" "External"
         extOAuth = softwareSystem "Провайдеры аутентификации" "Внешние OAuth IdP (Google, Apple ID и др.)" "External"
 
+        // Проектируемая система (L0 -> L1 контейнеры-группы -> L2 компоненты и хранилища)
         tDelivery = softwareSystem "Платформа T-Delivery" "Международная платформа доставки еды (55+ городов, 5 стран). Команда разработки: 30 человек" {
             !adrs ADR madr
             url "http://localhost:8080/workspace/1/decisions#1"
@@ -24,64 +27,86 @@ workspace "T-Delivery" "Архитектура международной пла
                 "ADR" "ADR-0001"
             }
 
+            // Клиентские приложения (L1)
             customerApp = container "Customer App" "Приложение клиента" "iOS / Android" "App"
             restaurantApp = container "Restaurant App" "Приложение ресторана" "Tablet / Web" "App"
             courierApp = container "Courier App" "Приложение курьера" "iOS / Android" "App"
             opsPortal = container "Ops Portal" "Портал операций и поддержки" "Web" "App"
 
+            // Общая событийная шина (скрыта на L1 через exclude, видна в связях L2)
+            eventBus = container "Event Bus (Kafka)" "Событийная шина заказов, платежей, доставки и уведомлений" "Apache Kafka" "Queue"
+
+            // Группа 0: Точка входа и доступ (компактный L2)
             edgeGroup = container "Точка входа и доступ" "Load Balancer, Rate Limit, API Gateway, Auth (JWT / OTP / OAuth)" {
                 properties {
                     "ADR" "ADR-0001"
                 }
-                apiGateway = component "API Gateway (Edge)" "Load Balancer, Rate Limit, маршрутизация"
-                authService = component "Auth Service" "JWT, OAuth, SMS OTP"
+                loadBalancer = component "Load Balancer · WAF" "Терминация TLS, защита от DDoS, rate limiting при флешмобах x100" "NGINX / Cloud LB"
+                apiGateway = component "API Gateway" "Маршрутизация, таймауты, circuit breaker, проверка JWT" "Envoy / Kong"
+                authService = component "Auth Service" "Выпуск JWT, вход через OAuth 2.0 и SMS OTP" "Python / FastAPI"
+                authCache = component "Auth Cache" "Сессии, refresh-токены и TTL-коды SMS OTP" "Redis" "Database"
             }
 
+            // Группа 1: Каталог и рестораны (глубокий L2: CQRS + CDC + Graceful Degradation)
             catalogGroup = container "Каталог и рестораны" "Витрина, поиск, меню, стоп-лист, кластер БД каталога (CQRS + CDC)" {
                 properties {
                     "ADR" "ADR-0001"
                 }
-                clientRestaurantSvc = component "ClientRestaurantService" "Каталог, поиск, меню (read-heavy)"
-                restaurantSvc = component "RestaurantService" "Меню, стоп-лист, заказы ресторана"
+                clientRestaurantSvc = component "ClientRestaurantService" "Read-heavy витрина каталога и меню (< 300ms, 10K RPS, флешмоб x100)" "Go"
+                recommendationSvc = component "RecommendationService" "Персональные ML-рекомендации; при сбое fallback на кэш популярного (NFR3)" "Python / FastAPI"
+                restaurantSvc = component "RestaurantService" "Управление меню, ценами, стоп-листом (< 30с) и подтверждение заказов" "Python / Django"
 
                 group "Кластер БД каталога и CQRS-репликация" {
-                    restaurantDb = component "Restaurant DB" "PG · S3 · StopList (KV)" "PostgreSQL / S3 / KV" "Database"
-                    cdc = component "CDC" "PG -> Mongo / KV" "CDC" "Sync"
-                    catalogReadStore = component "Catalog Read Store" "KV · MongoDB (шарды) · S3 Read / CDN" "KV / MongoDB / S3" "Database"
+                    restaurantDb = component "Restaurant DB" "Источник правды по ресторанам, меню и ценам (только запись и write-домен)" "PostgreSQL" "Database"
+                    stopListCache = component "StopList Cache" "Оперативное наличие блюд (обновление < 30с, ~50K/день)" "Redis" "Database"
+                    mediaStorage = component "Media Storage" "Фото блюд и ресторанов с кэшированием на edge" "S3 / CDN" "Database"
+                    cdc = component "CDC" "Поток изменений PG -> батчевое обновление MongoDB и инвалидация кэша" "Debezium" "Sync"
+                    catalogCache = component "Catalog Cache" "Многоступенчатый кэш витрины и кэш популярного (fallback)" "Redis" "Database"
+                    catalogReadDb = component "Catalog Read DB" "Шарды по 4 регионам и подрегионам + read-реплики, теги и поиск" "MongoDB" "Database"
                 }
             }
 
+            // Группа 2: Заказы и платежи (глубокий L2: 99.99% платежи, Outbox, M-Pesa, Surge)
             ordersGroup = container "Заказы и платежи" "Checkout, жизненный цикл заказа, оплаты, возвраты и выплаты" {
                 properties {
                     "ADR" "ADR-0001"
                 }
-                orderSvc = component "OrderService" "Checkout, жизненный цикл заказа"
-                orderDb = component "Order DB" "Хранение заказов" "PostgreSQL" "Database"
-                paymentSvc = component "PaymentService" "Оплаты, возвраты, выплаты"
-                paymentDb = component "Payment DB" "Хранение платежей и выплат" "PostgreSQL" "Database"
-                kafka = component "Kafka" "События заказов, доставки, уведомлений и метрик" "Kafka" "Queue"
-                notifSvc = component "NotificationService" "Push и SMS рассылка"
-                metricsSvc = component "MetricsService" "Метрики, алерты, дашборды"
+                orderSvc = component "OrderService" "Checkout (< 2с), машина состояний, отмены и частичное выполнение (FR2)" "Python / Django"
+                pricingSvc = component "PricingService" "Динамическая наценка (surge) в пик x4 по спросу, загрузке и погоде" "Python / FastAPI"
+                orderDb = component "Order DB" "Заказы, позиции, статусы и таблица Transactional Outbox" "PostgreSQL" "Database"
+                orderOutboxRelay = component "Order Outbox Relay" "Гарантированная публикация событий заказов в Kafka (at-least-once)" "Debezium / Go" "Sync"
+
+                paymentSvc = component "PaymentService" "Идемпотентные оплаты, hold/capture, мульти-эквайринг failover (99.99%), async M-Pesa + сверка колбэков" "Python / FastAPI"
+                payoutCashWorker = component "Payout & Cash Worker" "Пакетные выплаты 120K+ ресторанам и 80K+ курьерам, контроль лимита наличных" "Python" "Sync"
+                paymentDb = component "Payment DB" "Транзакции, токен-ссылки (без PAN/PCI DSS), реестры выплат и Outbox" "PostgreSQL" "Database"
+                paymentOutboxRelay = component "Payment Outbox Relay" "Гарантированная публикация статусов оплаты и возвратов в Kafka" "Debezium / Go" "Sync"
             }
 
+            // Группа 3: Доставка и гео (глубокий L2: 50K GPS, Matching < 10с, PostGIS)
             deliveryGroup = container "Доставка и гео" "Matching, GPS 50K, трекинг, зоны доставки, маршруты и ETA" {
                 properties {
                     "ADR" "ADR-0001"
                 }
-                deliverySvc = component "DeliveryService" "Matching, GPS 50K, трекинг"
-                deliveryDb = component "Delivery DB" "PG · GPS (KV)" "PostgreSQL / KV" "Database"
-                geoSvc = component "GeoService" "Зоны доставки, геокодер, ETA"
-                geoDb = component "Geo DB & Cache" "PostGIS · KV" "PostGIS / KV" "Database"
+                trackingSvc = component "TrackingService" "Приём 50K GPS каждые 3..5с (~10..17K/с, адаптивно 3G), live-пуш < 1с и fallback на последнюю позицию" "Go"
+                trackingStore = component "Tracking Store" "Горячие координаты курьеров и последняя известная позиция (TTL)" "Redis GEO" "Database"
+                matchingSvc = component "MatchingService" "Подбор курьера < 10с (JIT во время готовки), batch 2..3, транспорт/кондиционер ОАЭ, лимит наличных" "Go"
+                deliverySvc = component "DeliveryService" "Смены курьеров, статусы забора/доставки, подтверждение наличной оплаты" "Python / FastAPI"
+                deliveryDb = component "Delivery DB" "Назначения, смены, история доставок и наличный баланс курьеров" "PostgreSQL" "Database"
+                geoSvc = component "GeoService" "Полигоны доставки, расчёт ETA, адаптер карт (2GIS/Google/OSM) и ориентиры Африки" "Go"
+                geoDb = component "Geo DB" "Координаты ресторанов, часы работы и полигоны зон доставки" "PostgreSQL PostGIS" "Database"
+                geoCache = component "Geo Cache" "Кэш геокодирования адресов, ориентиров и матриц маршрутов" "Redis" "Database"
             }
 
+            // Группа 4: Корзина и промо (компактный L2)
             cartGroup = container "Корзина и промо" "Корзина пользователя, промокоды, акции и лояльность" {
                 properties {
                     "ADR" "ADR-0001"
                 }
-                binSvc = component "BinService" "Корзина пользователя"
-                binDb = component "Bin DB" "Шардирование по user_id" "PostgreSQL" "Database"
-                promoSvc = component "PromoService" "Промокоды, акции"
-                promoDb = component "Promo DB" "Промокоды и правила акций" "PostgreSQL" "Database"
+                binSvc = component "BinService" "Корзина пользователя, пересчёт при изменении состава" "Python / FastAPI"
+                binDb = component "Bin DB" "Эфемерное хранение корзин с TTL (быстрый доступ без тяжёлого шардинга PG)" "Redis Cluster" "Database"
+                promoSvc = component "PromoService" "Промокоды, кэшбек, реферальная программа и антифрод-проверки (NFR5)" "Python / FastAPI"
+                promoDb = component "Promo DB" "Правила акций, кэшбек-счета и история применений" "PostgreSQL" "Database"
+                promoLimitsCache = component "Promo Limits Cache" "Атомарные счётчики лимитов промокодов и защита от накруток" "Redis" "Database"
             }
         }
 
@@ -100,7 +125,7 @@ workspace "T-Delivery" "Архитектура международной пла
         tDelivery -> extOAuth "Выполняет внешнюю OAuth-авторизацию пользователей"
 
         // ============================================================
-        // Связи уровня L1 (Доменные группы и приложения)
+        // Связи уровня L1 (4 доменные группы + приложения)
         // ============================================================
         customer -> customerApp ""
         restaurant -> restaurantApp ""
@@ -131,68 +156,108 @@ workspace "T-Delivery" "Архитектура международной пла
         edgeGroup -> extOAuth "OAuth 2.0"
 
         // ============================================================
-        // Связи уровня L2 (Внутри каждого доменного контура)
+        // Связи уровня L2: Точка входа и доступ (C4_L2_Edge)
         // ============================================================
-        // L2: Точка входа и доступ
-        customerApp -> apiGateway "HTTPS / WSS"
-        restaurantApp -> apiGateway "HTTPS / WSS"
-        courierApp -> apiGateway "HTTPS / WSS"
-        opsPortal -> apiGateway "HTTPS"
-        apiGateway -> authService "Проверка JWT"
-        apiGateway -> catalogGroup "Каталог, меню, стоп-лист"
-        apiGateway -> ordersGroup "Оформление, статусы, диспуты"
-        apiGateway -> deliveryGroup "Смена, GPS, доставка"
-        apiGateway -> cartGroup "Корзина"
+        customerApp -> loadBalancer "HTTPS / WSS"
+        restaurantApp -> loadBalancer "HTTPS / WSS"
+        courierApp -> loadBalancer "HTTPS / WSS"
+        opsPortal -> loadBalancer "HTTPS"
+        loadBalancer -> apiGateway "Очищенный трафик (rate limit)"
+        apiGateway -> authService "Проверка JWT / вход"
+        authService -> authCache "RW (сессии, OTP)"
         authService -> extOAuth "OAuth 2.0"
         authService -> extComms "SMS OTP"
+        apiGateway -> catalogGroup "Каталог, меню, стоп-лист"
+        apiGateway -> ordersGroup "Оформление, статусы, диспуты"
+        apiGateway -> deliveryGroup "Смена, GPS, трекинг"
+        apiGateway -> cartGroup "Корзина и промо"
 
-        // L2: Каталог и рестораны (CQRS + CDC)
-        edgeGroup -> clientRestaurantSvc "Каталог и меню"
-        edgeGroup -> restaurantSvc "Меню, стоп-лист"
-        ordersGroup -> restaurantSvc "Стоп-лист и новые заказы"
-        clientRestaurantSvc -> catalogReadStore "Read (KV / Mongo / CDN)"
-        clientRestaurantSvc -> restaurantDb "Read StopList (KV)"
-        clientRestaurantSvc -> deliveryGroup "Рестораны рядом"
-        clientRestaurantSvc -> cartGroup "Акции"
-        restaurantSvc -> restaurantDb "RW (PG, S3, StopList)"
-        restaurantDb -> cdc "Поток изменений PG" "" "Async"
-        cdc -> catalogReadStore "Батч-обновление Mongo и кэша" "" "Async"
+        // ============================================================
+        // Связи уровня L2: Каталог и рестораны (C4_L2_Catalog)
+        // ============================================================
+        edgeGroup -> clientRestaurantSvc "Каталог, поиск, меню (10K RPS)"
+        edgeGroup -> restaurantSvc "Меню, цены, стоп-лист, заказы"
+        ordersGroup -> restaurantSvc "Финальная проверка стоп-листа (checkout)"
+        eventBus -> restaurantSvc "Новые заказы (Kafka)" "" "Async"
 
-        // L2: Заказы и платежи (+ Kafka, уведомления, метрики)
-        edgeGroup -> orderSvc "Оформление и статусы"
-        edgeGroup -> metricsSvc "Дашборды и алерты"
-        orderSvc -> orderDb "RW"
-        orderSvc -> cartGroup "Корзина и промокод"
+        clientRestaurantSvc -> catalogCache "Read кэш выдачи / популярное"
+        clientRestaurantSvc -> catalogReadDb "Read карточки и меню (MongoDB)"
+        clientRestaurantSvc -> stopListCache "Read стоп-лист (< 30с)"
+        clientRestaurantSvc -> mediaStorage "URL медиа (CDN)"
+        clientRestaurantSvc -> recommendationSvc "Персональные рекомендации (fallback на кэш)"
+        clientRestaurantSvc -> deliveryGroup "Рестораны в зоне доставки"
+        clientRestaurantSvc -> cartGroup "Акции и скидки"
+        recommendationSvc -> catalogCache "Read / fallback популярное"
+        recommendationSvc -> eventBus "События просмотров и заказов" "" "Async"
+
+        restaurantSvc -> restaurantDb "RW (PG источник правды)"
+        restaurantSvc -> stopListCache "Write стоп-лист (< 30с)"
+        restaurantSvc -> mediaStorage "Upload фото в S3"
+        restaurantSvc -> eventBus "Подтверждение и время готовки" "" "Async"
+        restaurantDb -> cdc "WAL / поток изменений PG" "" "Async"
+        cdc -> catalogReadDb "Батч-обновление шардов MongoDB" "" "Async"
+        cdc -> catalogCache "Инвалидация кэша" "" "Async"
+
+        // ============================================================
+        // Связи уровня L2: Заказы и платежи (C4_L2_Orders)
+        // ============================================================
+        edgeGroup -> orderSvc "Оформление, отмена, статусы, диспуты"
+        edgeGroup -> pricingSvc "Расчёт стоимости доставки и surge"
+        orderSvc -> pricingSvc "Фиксация цены и surge при checkout"
+        orderSvc -> cartGroup "Состав корзины и промокод"
         orderSvc -> catalogGroup "Проверка стоп-листа"
-        orderSvc -> paymentSvc "Оплата / холд"
-        orderSvc -> kafka "События заказа" "" "Async"
-        paymentSvc -> paymentDb "RW"
-        paymentSvc -> extPayments "Оплаты, возвраты, выплаты"
-        extPayments -> paymentSvc "Колбэки оплаты"
-        paymentSvc -> kafka "Статус оплаты" "" "Async"
-        kafka -> catalogGroup "Новые заказы" "" "Async"
-        kafka -> deliveryGroup "Заказ на доставку" "" "Async"
-        kafka -> notifSvc "События статусов" "" "Async"
-        kafka -> metricsSvc "Поток событий" "" "Async"
-        notifSvc -> extComms "Push и SMS"
+        orderSvc -> paymentSvc "Hold / оплата / возврат"
+        orderSvc -> orderDb "RW (заказы + Outbox)"
+        orderDb -> orderOutboxRelay "Чтение Outbox" "" "Async"
+        orderOutboxRelay -> eventBus "События заказа (OrderCreated, Cancelled)" "" "Async"
+        eventBus -> orderSvc "Статусы оплаты, готовки и доставки" "" "Async"
 
-        // L2: Доставка и гео
-        edgeGroup -> deliverySvc "Смена, GPS, доставка"
-        ordersGroup -> deliverySvc "Заказ на доставку" "" "Async"
-        catalogGroup -> geoSvc "Рестораны рядом"
-        deliverySvc -> deliveryDb "RW (GPS / статусы)"
-        deliverySvc -> geoSvc "Маршрут и ETA"
-        geoSvc -> geoDb "RW"
-        geoSvc -> extMaps "Геокодер, карты, маршруты"
+        paymentSvc -> paymentDb "RW (транзакции + Outbox)"
+        paymentSvc -> extPayments "Hold, capture, refund, M-Pesa STK Push"
+        extPayments -> paymentSvc "Webhooks и колбэки оплаты"
+        paymentDb -> paymentOutboxRelay "Чтение Outbox" "" "Async"
+        paymentOutboxRelay -> eventBus "События оплаты (OrderPaid, Failed)" "" "Async"
 
-        // L2: Корзина и промо
-        edgeGroup -> binSvc "Корзина"
-        ordersGroup -> binSvc "Состав корзины"
-        ordersGroup -> promoSvc "Проверка промокода"
-        catalogGroup -> promoSvc "Акции"
-        binSvc -> binDb "RW"
-        binSvc -> promoSvc "Расчёт скидки"
-        promoSvc -> promoDb "Read"
+        payoutCashWorker -> paymentDb "Реестры выплат и наличный баланс"
+        payoutCashWorker -> extPayments "Пакетные выплаты (batch API)" "" "Async"
+        eventBus -> payoutCashWorker "Доставленные и наличные заказы" "" "Async"
+
+        // ============================================================
+        // Связи уровня L2: Доставка и гео (C4_L2_Delivery)
+        // ============================================================
+        edgeGroup -> trackingSvc "Поток GPS (50K курьеров) и live-трекинг"
+        edgeGroup -> deliverySvc "Смены, принятие и статусы доставки"
+        catalogGroup -> geoSvc "Рестораны поблизости (полигоны)"
+        eventBus -> matchingSvc "Заказ готов к подбору (JIT)" "" "Async"
+
+        trackingSvc -> trackingStore "Write горячий GPS / Read последняя позиция"
+        trackingSvc -> geoSvc "Пересчёт ETA в реальном времени"
+        trackingSvc -> eventBus "Агрегированные события трекинга" "" "Async"
+
+        matchingSvc -> trackingStore "Поиск свободных курьеров рядом (Redis GEO)"
+        matchingSvc -> deliveryDb "Проверка смены, транспорта/ОАЭ, лимита наличных"
+        matchingSvc -> geoSvc "Матрица расстояний и ETA до ресторана"
+        matchingSvc -> deliverySvc "Назначение или переназначение оффера"
+
+        deliverySvc -> deliveryDb "RW (смены, назначения, наличные)"
+        deliverySvc -> eventBus "События доставки (PickedUp, Delivered)" "" "Async"
+
+        geoSvc -> geoCache "Read / Write кэш адресов и маршрутов"
+        geoSvc -> geoDb "Read полигоны зон (PostGIS)"
+        geoSvc -> extMaps "Геокодирование, тайлы, маршруты, пробки"
+
+        // ============================================================
+        // Связи уровня L2: Корзина и промо (C4_L2_Cart)
+        // ============================================================
+        edgeGroup -> binSvc "Добавление и удаление блюд"
+        ordersGroup -> binSvc "Получение актуальной корзины"
+        ordersGroup -> promoSvc "Валидация и списание промокода"
+        catalogGroup -> promoSvc "Список акций для витрины"
+        binSvc -> binDb "RW (TTL корзина)"
+        binSvc -> catalogGroup "Проверка стоп-листа при добавлении"
+        binSvc -> promoSvc "Предварительный расчёт скидки"
+        promoSvc -> promoDb "RW (правила, кэшбек, рефералы)"
+        promoSvc -> promoLimitsCache "Атомарные лимиты и антифрод-счётчики"
     }
 
     views {
@@ -202,6 +267,7 @@ workspace "T-Delivery" "Архитектура международной пла
 
         container tDelivery "C4_L1" "T-Delivery · C4 L1 (Доменные группы)" {
             include *
+            exclude eventBus
         }
 
         component edgeGroup "C4_L2_Edge" "T-Delivery · C4 L2 · Точка входа и доступ" {
@@ -248,6 +314,13 @@ workspace "T-Delivery" "Архитектура международной пла
             }
 
             element "App" {
+                background #1D5FA7
+                stroke #0B4884
+                color #FFFFFF
+                metadata false
+            }
+
+            element "Platform" {
                 background #1D5FA7
                 stroke #0B4884
                 color #FFFFFF
