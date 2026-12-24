@@ -1,5 +1,5 @@
 ---
-status: pending
+status: accepted
 date: 2026-12-22
 decision-makers: Первый подход к C4 L0-L1
 ---
