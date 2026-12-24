@@ -1,0 +1,424 @@
+openapi: 3.0.3
+info:
+  title: T-Delivery OrderService API
+  version: 1.0.0
+  description: >
+    Базовый REST-контракт сервиса OrderService (домен Заказы и платежи):
+    оформление заказа (checkout), просмотр статуса и истории, отмена и
+    частичное выполнение при стоп-листе.
+
+servers:
+  - url: https://api.t-delivery.example/v1
+    description: API Gateway (через Load Balancer + WAF)
+
+security:
+  - bearerAuth: []
+
+paths:
+  /orders:
+    post:
+      summary: Оформить заказ (checkout)
+      operationId: createOrder
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Уникальный ключ клиента (UUID) для защиты от повторного списания и дублей.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderRequest"
+      responses:
+        "201":
+          description: Заказ создан, инициирована оплата или отправка в ресторан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          description: Часть блюд в стоп-листе или конфликт Idempotency-Key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Промокод недействителен или превышен лимит наличной оплаты
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Внешний платёжный шлюз временно недоступен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    get:
+      summary: История заказов клиента
+      operationId: listOrders
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/OrderStatus"
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Страница истории заказов
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/OrderSummary"
+                  next_cursor:
+                    type: string
+                    nullable: true
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /orders/{order_id}:
+    get:
+      summary: Получить заказ и текущий статус
+      operationId: getOrder
+      parameters:
+        - $ref: "#/components/parameters/OrderId"
+      responses:
+        "200":
+          description: Актуальное состояние заказа и ETA
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /orders/{order_id}/cancel:
+    post:
+      summary: Отменить заказ
+      operationId: cancelOrder
+      parameters:
+        - $ref: "#/components/parameters/OrderId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason:
+                  type: string
+                  example: changed_mind
+      responses:
+        "200":
+          description: Заказ отменён, при необходимости запущен возврат
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Отмена недоступна на текущем этапе доставки
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /orders/{order_id}/partial-resolution:
+    post:
+      summary: Решение клиента по частичному выполнению (если часть блюд в стоп-листе)
+      operationId: resolvePartialOrder
+      parameters:
+        - $ref: "#/components/parameters/OrderId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [accept_partial, cancel_order]
+      responses:
+        "200":
+          description: Решение применено, сумма заказа пересчитана
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Заказ не ожидает подтверждения частичного выполнения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    OrderId:
+      name: order_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    BadRequest:
+      description: Ошибка валидации входных данных
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unauthorized:
+      description: Невалидный или просроченный JWT
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Заказ не найден
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    CreateOrderRequest:
+      type: object
+      required: [cart_id, delivery_address, payment_method, currency]
+      properties:
+        cart_id:
+          type: string
+          format: uuid
+        delivery_address:
+          $ref: "#/components/schemas/DeliveryAddress"
+        payment_method:
+          $ref: "#/components/schemas/PaymentMethod"
+        payment_token:
+          type: string
+          nullable: true
+          description: Токен карты от платёжного провайдера (без PAN, PCI DSS).
+        mpesa_phone:
+          type: string
+          nullable: true
+          example: "+255712345678"
+        currency:
+          $ref: "#/components/schemas/Currency"
+        promo_code:
+          type: string
+          nullable: true
+          example: WELCOME20
+        tip_amount:
+          type: string
+          pattern: "^[0-9]+(\\.[0-9]{1,2})?$"
+          default: "0.00"
+        allow_partial_fulfillment:
+          type: boolean
+          default: false
+
+    DeliveryAddress:
+      type: object
+      required: [lat, lon]
+      properties:
+        street_address:
+          type: string
+          nullable: true
+          example: "ул. Тверская, д. 12, кв. 45"
+        landmark:
+          type: string
+          nullable: true
+          description: Ориентир для регионов без нумерации домов (Восточная Африка).
+          example: "Напротив жёлтой мечети, за рынком"
+        lat:
+          type: number
+          format: double
+          example: -6.7924
+        lon:
+          type: number
+          format: double
+          example: 39.2083
+        comment:
+          type: string
+          nullable: true
+
+    Order:
+      type: object
+      required:
+        - id
+        - status
+        - restaurant_id
+        - currency
+        - items
+        - pricing
+        - payment_method
+        - payment_status
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/OrderStatus"
+        restaurant_id:
+          type: string
+          format: uuid
+        currency:
+          $ref: "#/components/schemas/Currency"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+        pricing:
+          $ref: "#/components/schemas/OrderPricing"
+        payment_method:
+          $ref: "#/components/schemas/PaymentMethod"
+        payment_status:
+          type: string
+          enum: [PENDING, HELD, PAID, FAILED, REFUNDED, CASH_ON_DELIVERY]
+        eta_minutes:
+          type: integer
+          nullable: true
+          example: 28
+        created_at:
+          type: string
+          format: date-time
+
+    OrderSummary:
+      type: object
+      required: [id, status, restaurant_id, currency, total, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/OrderStatus"
+        restaurant_id:
+          type: string
+          format: uuid
+        currency:
+          $ref: "#/components/schemas/Currency"
+        total:
+          type: string
+          example: "1450.00"
+        created_at:
+          type: string
+          format: date-time
+
+    OrderItem:
+      type: object
+      required: [dish_id, name, quantity, unit_price, available]
+      properties:
+        dish_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        unit_price:
+          type: string
+          example: "450.00"
+        available:
+          type: boolean
+
+    OrderPricing:
+      type: object
+      required: [subtotal, delivery_fee, surge_multiplier, discount, total]
+      properties:
+        subtotal:
+          type: string
+          example: "1200.00"
+        delivery_fee:
+          type: string
+          example: "250.00"
+        surge_multiplier:
+          type: number
+          example: 1.4
+        discount:
+          type: string
+          example: "150.00"
+        total:
+          type: string
+          example: "1300.00"
+
+    OrderStatus:
+      type: string
+      enum:
+        - PENDING_PAYMENT
+        - CREATED
+        - CONFIRMED
+        - PARTIAL_APPROVAL_REQUIRED
+        - COOKING
+        - COURIER_ASSIGNED
+        - PICKED_UP
+        - DELIVERED
+        - CANCELLED
+
+    PaymentMethod:
+      type: string
+      enum: [card, sbp, apple_pay, google_pay, mpesa, cash]
+
+    Currency:
+      type: string
+      enum: [RUB, KZT, AED, TZS, LMB]
+
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: DISH_OUT_OF_STOCK
+        message:
+          type: string
+          example: Одна или несколько позиций попали в стоп-лист ресторана
+        details:
+          type: object
+          additionalProperties: true
